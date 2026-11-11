@@ -1,13 +1,14 @@
 # Committee roster for the About page.
 #
 # Groups render in the order listed here, and members render in the order
-# listed within each group. Each headshot is looked up at
-# /assets/team/<name-slugified>.jpg — "Edouard Dupont" -> edouard-dupont.jpg.
+# listed within each group. Set `photo:` to the headshot's path; without one it
+# falls back to /assets/team/<name-slugified>.jpg.
 
 - title: Co-Presidents
   members:
     - name: Edouard Dupont
       role: Co-President
+      photo: /assets/team/edouard-dupont.jpg
       bio: >
         Edouard Dupont is a third-year Software Engineering student at McGill University and the
         co-president of the McGill Institute of Aerospace Engineering (MIAE). He joined the committee
@@ -19,6 +20,7 @@
 
     - name: Santiago Padron
       role: Co-President
+      photo: /assets/team/santiago_padron.jpeg
       bio: >
         Santiago Padron is a third-year Computer Engineering student at McGill University and the co-president of MIAE. Having joined only one year before his co-president position, he quickly showed good leadership, initiative and good ideas to improve the team and make better events. Santiago is also currently completing a minor in Aersopace Engineering. He is passionate about space and the engineering challenges it has to offer. He is also involded as a Project Lead in the CubeSat division of the McGill Rocket Team.
 
@@ -26,6 +28,7 @@
   members:
     - name: Trevor Piltch
       role: VP Technology
+      photo: /assets/team/trevor_piltch.jpeg
       bio: >
         As VP Technology, Trevor drives the digital presence of the MIAE through website development
         and content management, curating event listings that connects members with the MIAE's history
@@ -36,6 +39,7 @@
 
     - name: Linamay Ayad
       role: VP Communications
+      photo: /assets/team/linamay_ayad.JPG
       bio: >
         Linamay is a U3 Mechanical Engineering student at McGill University with a strong passion for
         aerospace and automotive systems. As VP Communications for the McGill Institute of Aerospace
@@ -44,14 +48,31 @@
 
     - name: Olivia Song
       role: VP Logistics
+      photo: /assets/team/olivia-song.jpg
       bio: >
         As VP Logistics for MIAE, Olivia oversees the club's day to day operations and helps plan events. She is responsible for creating compelling events that showcases the aerospace sector,
         amplifies member voices, and builds community engagement. 
+
+    - name: Adam Madrane
+      role: VP Logistics
+      photo: /assets/team/adam_madrane.jpeg
+      bio:
+
+    - name: Sofia Guzman
+      role: VP Media
+      photo: /assets/team/sofia_guzman.jpeg
+      bio:
+
+    - name: Zoe Kalafatis
+      role: VP Media
+      photo: /assets/team/zoe_kalafatis.jpeg
+      bio:
 
 - title: Operations
   members:
     - name: Ishtiak Ahmed
       role: VP Operations
+      photo: /assets/team/ishtiak_ahmed.jpeg
       bio: >
         As VP Operations, Ishtiak ensures that every event runs seamlessly and without unnecessary
         obstacles. His responsibilities include creating and managing sign-up sheets and feedback forms
@@ -63,6 +84,7 @@
 
     - name: Gabriel Nader
       role: VP Finance
+      photo: /assets/team/gabriel_nader.JPG
       bio: >
         Gabriel Nader is a second-year Mechanical Engineering student at McGill University with an
         interest in aerospace engineering and hands-on technical work. He has completed three
@@ -74,7 +96,23 @@
 
     - name: Vedant Ranganathan
       role: VP Internal
+      photo: /assets/team/vedant_ranganathan.JPG
       bio: >
         As VP Internal for MIAE, Vedant is responsible for fostering a strong and inclusive community
         within the organization. They oversee member engagement, coordinate internal communications,
         and organize team-building activities that strengthen bonds among members.
+
+    - name: Daniel Bouliane
+      role: VP Events
+      photo: /assets/team/daniel_bouliane.jpeg
+      bio:
+
+    - name: Vaibhav Vaibhav
+      role: VP Sponsorships
+      photo: /assets/team/vaibhav_vaibhav.jpeg
+      bio:
+
+    - name: Reya Stalin
+      role: Role TBA
+      photo: /assets/team/reya_stalin.JPG
+      bio:

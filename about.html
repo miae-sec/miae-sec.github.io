@@ -18,7 +18,7 @@ title: MIAE - About
 </div>
 
 <div class="team-photo-wide">
-  <img src="/assets/team/team.jpg" alt="The MIAE Student Executive Committee">
+  <img src="/assets/team/team.jpeg" alt="The MIAE Student Executive Committee">
 </div>
 
 <h2 class="title-b team-title">Meet the Committee</h2>
@@ -32,8 +32,10 @@ title: MIAE - About
     <div class="team-grid">
       {% for member in group.members %}
         {% assign slug = member.name | slugify %}
+        {% comment %} photo: overrides the /assets/team/<slug>.jpg convention {% endcomment %}
+        {% if member.photo %}{% assign headshot = member.photo %}{% else %}{% assign headshot = '/assets/team/' | append: slug | append: '.jpg' %}{% endif %}
         <button class="team-card" type="button" aria-controls="bio-{{ slug }}">
-          <img class="team-headshot" src="/assets/team/{{ slug }}.jpg" alt="{{ member.name }}" loading="lazy">
+          <img class="team-headshot" src="{{ headshot }}" alt="{{ member.name }}" loading="lazy">
           <div class="team-text">
             <h3 class="team-name">{{ member.name }}</h3>
             <p class="team-role">{{ member.role }}</p>
@@ -47,16 +49,17 @@ title: MIAE - About
 {% for group in site.data.team %}
   {% for member in group.members %}
     {% assign slug = member.name | slugify %}
+    {% if member.photo %}{% assign headshot = member.photo %}{% else %}{% assign headshot = '/assets/team/' | append: slug | append: '.jpg' %}{% endif %}
     <dialog class="team-dialog" id="bio-{{ slug }}">
       <button class="team-dialog-close" type="button" aria-label="Close">&times;</button>
       <div class="team-dialog-header">
-        <img src="/assets/team/{{ slug }}.jpg" alt="" loading="lazy">
+        <img src="{{ headshot }}" alt="" loading="lazy">
         <div>
           <h3 class="team-name">{{ member.name }}</h3>
           <p class="team-role">{{ member.role }}</p>
         </div>
       </div>
-      <p class="team-bio">{{ member.bio }}</p>
+      {% if member.bio %}<p class="team-bio">{{ member.bio }}</p>{% endif %}
     </dialog>
   {% endfor %}
 {% endfor %}
