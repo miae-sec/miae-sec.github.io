@@ -884,6 +884,12 @@ footer {
   }
 }
 
+/* wide banner art: the subject sits on the left of the frame, so crop from
+   there instead of through the middle of it */
+.home-feature-image--left {
+  object-position: left center;
+}
+
 /* ABOUT PAGE */
 
 .page-intro {

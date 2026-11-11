@@ -8,17 +8,15 @@ title: MIAE - Aerofair
     <h1 class="af-hero-title">Aerofair</h1>
     <p class="af-kicker">Presented by <a href="https://www.prattwhitney.com/" target="_blank" rel="noopener">Pratt &amp; Whitney</a> and <a href="https://www.calian.com/" target="_blank" rel="noopener">Calian</a></p>
     <p class="af-hero-tagline">McGill's only student-focused aerospace career fair.</p>
-    <p class="af-hero-date">November 5, 2026 &middot; SSMU Ballroom</p>
-    <a class="af-button af-button--accent"
-       href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=cZYxzedSaEqvqfz4-J8J6k7Nisxn2hRMqh5JYx0vUFNUNkxYMzBaSVJBTE4yNDJXMzQ5OTQ2TUlZTi4u&amp;route=shorturl"
-       target="_blank" rel="noopener">Register for Aerofair</a>
+    <p class="af-hero-date">Held November 5, 2026 &middot; SSMU Ballroom</p>
+    <a class="af-button af-button--accent" href="#aerofair-gallery">See how it went</a>
   </div>
 </section>
 
 <div class="page-intro">
   <h1 class="title-b">One room, the whole industry</h1>
     <p class="subtitle-b">
-    Aerofair brings <span class="accent-red">leading aerospace companies from across Montreal</span>
+    Aerofair 2026 brought <span class="accent-red">leading aerospace companies from across Montreal</span>
     together with engineering students from McGill and other Montreal universities for a day of live
     presentations, booths, and one-on-one conversations between the people hiring and the students
     who want to build what comes next.
@@ -38,7 +36,7 @@ title: MIAE - Aerofair
 
 <section class="af-section">
   <div class="section-heading">
-    <h2>This year's sponsors</h2>
+    <h2>Our 2026 sponsors</h2>
   </div>
 
   <ul class="af-sponsors">
@@ -80,7 +78,7 @@ title: MIAE - Aerofair
 
 <section class="af-section">
   <div class="section-heading">
-    <h2>Who's coming this year</h2>
+    <h2>Who joined us in 2026</h2>
   </div>
 
   <h3 class="af-group-label">Companies</h3>
@@ -113,13 +111,13 @@ title: MIAE - Aerofair
 
 <section class="af-section">
   <div class="section-heading">
-    <h2>Last year in numbers</h2>
+    <h2>Aerofair in numbers</h2>
   </div>
 
   <div class="af-stats">
     <div class="af-stat">
-      <span class="af-stat-figure">200+</span>
-      <span class="af-stat-label">Students registered</span>
+      <span class="af-stat-figure">250+</span>
+      <span class="af-stat-label">Students attended</span>
     </div>
     <div class="af-stat">
       <span class="af-stat-figure">11</span>
@@ -134,7 +132,7 @@ title: MIAE - Aerofair
 
 <section class="af-section">
   <div class="section-heading">
-    <h2>What to expect</h2>
+    <h2>What happened on the day</h2>
   </div>
 
   <div class="af-split">
@@ -142,12 +140,10 @@ title: MIAE - Aerofair
       <h3>For students</h3>
       <p>
         Direct access to leading aerospace companies, live presentations, and one-on-one networking
-        with representatives about careers and internships. Bring a CV and come curious: most of
-        what happens at Aerofair happens in conversation.
+        with representatives about careers and internships. Students came with a CV and came
+        curious: most of what happens at Aerofair happens in conversation.
       </p>
-      <a class="af-button"
-         href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=cZYxzedSaEqvqfz4-J8J6k7Nisxn2hRMqh5JYx0vUFNUNkxYMzBaSVJBTE4yNDJXMzQ5OTQ2TUlZTi4u&amp;route=shorturl"
-         target="_blank" rel="noopener">Register now</a>
+      <a class="af-button" href="/events">See our upcoming events</a>
     </div>
 
     <div class="af-panel af-panel--link">
@@ -163,7 +159,7 @@ title: MIAE - Aerofair
 
 {% assign aerofairs = site.events | where: "slug", "aerofair" | where_exp: "e", "e.date < site.time" | sort: 'date' | reverse %}
 {% if aerofairs.size > 0 %}
-  <section class="af-section">
+  <section class="af-section" id="aerofair-gallery">
     <div class="section-heading">
       <h2>Aerofair through the years</h2>
     </div>
