@@ -51,6 +51,8 @@ title: MIAE - Events
 
 {% assign events = upcoming | concat: past %}
 {% for event in events %}
+  {% comment %} an event with `link:` opens its own page, so it needs no dialog {% endcomment %}
+  {% unless event.link %}
   {% comment %} date + slug: two events can share a slug (aerofair 2024/2025) {% endcomment %}
   {% assign slug = event.date | date: '%Y-%m-%d' | append: '-' | append: event.slug %}
   <dialog class="event-dialog" id="event-{{ slug }}">
@@ -91,6 +93,7 @@ title: MIAE - Events
       {% endif %}
     </div>
   </dialog>
+  {% endunless %}
 {% endfor %}
 
 <script>

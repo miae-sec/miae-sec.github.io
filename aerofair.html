@@ -3,13 +3,12 @@ layout: default
 title: MIAE - Aerofair
 ---
 <section class="af-hero">
-  <img class="af-hero-bg" src="/assets/events/aerofair-2025/cover.jpg" alt="" fetchpriority="high">
+  <img class="af-hero-bg" src="/assets/events/aerofair-2026/cover.jpg" alt="" fetchpriority="high">
   <div class="af-hero-text">
     <h1 class="af-hero-title">Aerofair</h1>
     <p class="af-kicker">Presented by <a href="https://www.prattwhitney.com/" target="_blank" rel="noopener">Pratt &amp; Whitney</a> and <a href="https://www.calian.com/" target="_blank" rel="noopener">Calian</a></p>
     <p class="af-hero-tagline">McGill's only student-focused aerospace career fair.</p>
-    <p class="af-hero-date">Held November 5, 2026 &middot; SSMU Ballroom</p>
-    <a class="af-button af-button--accent" href="#aerofair-gallery">See how it went</a>
+    <p class="af-hero-date">November 5, 2026 &middot; SSMU Ballroom</p>
   </div>
 </section>
 
@@ -157,6 +156,29 @@ title: MIAE - Aerofair
   </div>
 </section>
 
+{% comment %}
+  Photos from the 2026 fair: every image in /assets/events/aerofair-2026/ except
+  the card cover and the poster. Drop a file in that folder and it shows up here.
+{% endcomment %}
+{% assign gallery = site.static_files
+     | where_exp: "f", "f.path contains '/assets/events/aerofair-2026/'"
+     | where_exp: "f", "f.basename != 'poster'"
+     | where_exp: "f", "f.basename != 'cover'"
+     | sort: 'name' %}
+{% if gallery.size > 0 %}
+  <section class="af-section">
+    <div class="section-heading">
+      <h2>Aerofair 2026 in photos</h2>
+    </div>
+
+    <div class="af-gallery">
+      {% for photo in gallery %}
+        <img src="{{ photo.path }}" alt="" loading="lazy">
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
 {% assign aerofairs = site.events | where: "slug", "aerofair" | where_exp: "e", "e.date < site.time" | sort: 'date' | reverse %}
 {% if aerofairs.size > 0 %}
   <section class="af-section" id="aerofair-gallery">
@@ -166,7 +188,7 @@ title: MIAE - Aerofair
 
     <div class="event-grid">
       {% for event in aerofairs %}
-        {% include event-card.html event=event %}
+        {% include event-card.html event=event ignore_link=true %}
       {% endfor %}
     </div>
   </section>
