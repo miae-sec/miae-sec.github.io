@@ -884,6 +884,12 @@ footer {
   }
 }
 
+/* wide banner art: the subject sits on the left of the frame, so crop from
+   there instead of through the middle of it */
+.home-feature-image--left {
+  object-position: left center;
+}
+
 /* ABOUT PAGE */
 
 .page-intro {
@@ -968,6 +974,9 @@ footer {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
+  /* the card renders as <a> for events that link to their own page */
+  color: inherit;
+  text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
@@ -1446,6 +1455,32 @@ footer {
 .af-section {
   max-width: 75rem;
   margin: 3.5rem auto 0;
+}
+
+/* AEROFAIR PHOTO GALLERY: a plain grid of stills, no lightbox */
+
+.af-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.af-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .af-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
 }
 
 /* STAT STRIP */

@@ -1,15 +1,30 @@
 {% comment %} Expects: event. Used for both the upcoming and past grids. {% endcomment %}
 {% comment %} date + slug: two events can share a slug (aerofair 2024/2025) {% endcomment %}
 {% assign slug = include.event.date | date: '%Y-%m-%d' | append: '-' | append: include.event.slug %}
+{% comment %}
+  An event with `link:` gets its own page, so its card navigates there instead of
+  opening the dialog. Pass ignore_link=true on the page the link points at, so the
+  card there still opens the dialog rather than linking to itself.
+{% endcomment %}
+{% if include.event.link and include.ignore_link != true %}
+  {% assign card_tag = 'a' %}
+{% else %}
+  {% assign card_tag = 'button' %}
+{% endif %}
+{% if card_tag == 'a' %}
+<a class="event-card" href="{{ include.event.link }}">
+{% else %}
 <button class="event-card" type="button" aria-controls="event-{{ slug }}">
+{% endif %}
   {% if include.event.cover %}
-    <img class="event-cover" src="{{ include.event.cover }}" alt="{{ include.event.title }}" loading="lazy">
+    <img class="event-cover" src="{{ include.event.cover }}" alt="{{ include.event.title }}"
+         {% if include.event.cover_position %}style="object-position: {{ include.event.cover_position }}"{% endif %} loading="lazy">
   {% else %}
     <span class="event-cover event-cover--empty" aria-hidden="true"></span>
   {% endif %}
 
   <span class="event-text">
-    <span class="event-date">{{ include.event.date | date: "%B %-d, %Y" }}</span>
+    <span class="event-date">{% if include.event.date_display %}{{ include.event.date_display }}{% else %}{{ include.event.date | date: "%B %-d, %Y" }}{% endif %}</span>
     <span class="event-name">{{ include.event.title }}</span>
     <span class="event-tags">
       {% for tag in include.event.tags %}
@@ -17,4 +32,8 @@
       {% endfor %}
     </span>
   </span>
+{% if card_tag == 'a' %}
+</a>
+{% else %}
 </button>
+{% endif %}
