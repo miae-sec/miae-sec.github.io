@@ -26,6 +26,16 @@
 
 - title: Media
   members:
+    - name: Sofia Guzman
+      role: VP Photography
+      photo: /assets/team/sofia_guzman.jpeg
+      bio: Sofia is a U1 Bioresource engineering student at McGill. This is her first year at MIAE and she is working as VP photography to help capture and promote MAIE through digital media. Outside of MIAE, she is testing fuel grains for the McGill Rocket Team and taking ground school with the McGill Flying Club.
+
+    - name: Zoe Kalafatis
+      role: VP Media
+      photo: /assets/team/zoe_kalafatis.jpeg
+      bio:
+
     - name: Trevor Piltch
       role: VP Technology
       photo: /assets/team/trevor_piltch.jpeg
@@ -41,7 +51,7 @@
       role: VP Communications
       photo: /assets/team/linamay_ayad.JPG
       bio: >
-        Linamay is a U3 Mechanical Engineering student at McGill University with a strong passion for
+        Linamay is a U4 Mechanical Engineering student at McGill University with a strong passion for
         aerospace and automotive systems. As VP Communications for the McGill Institute of Aerospace
         Engineering (MIAE), she manages internal and external communications and outreach initiatives,
         and helps promote MIAE events and opportunities to the student community.
@@ -50,23 +60,14 @@
       role: VP Logistics
       photo: /assets/team/olivia-song.jpg
       bio: >
-        As VP Logistics for MIAE, Olivia oversees the club's day to day operations and helps plan events. She is responsible for creating compelling events that showcases the aerospace sector,
-        amplifies member voices, and builds community engagement. 
+        As MIAE’s VP Logistics, Olivia helps plan events that bring students together to explore the aerospace sector. She also writes MIAE’s biweekly newsletter to help students find aerospace internship opportunities, discover upcoming events, and keep up with industry news.
 
     - name: Adam Madrane
       role: VP Logistics
       photo: /assets/team/adam_madrane.jpeg
       bio:
 
-    - name: Sofia Guzman
-      role: VP Media
-      photo: /assets/team/sofia_guzman.jpeg
-      bio:
 
-    - name: Zoe Kalafatis
-      role: VP Media
-      photo: /assets/team/zoe_kalafatis.jpeg
-      bio:
 
 - title: Operations
   members:
@@ -105,7 +106,7 @@
     - name: Daniel Bouliane
       role: VP Events
       photo: /assets/team/daniel_bouliane.jpeg
-      bio:
+      bio: Daniel's role as VP Events allows him to plan, organize, and carry out all kinds of amazing events for McGill students! Daniel is passionate about aerospace and is always happy to talk about aircraft, rockets, and everything in between. Having done three internships in the aerospace industry, Daniel is excited to share his passion with all the amazing students who are interested in the MIAE!
 
     - name: Vaibhav Vaibhav
       role: VP Sponsorships
@@ -113,6 +114,6 @@
       bio:
 
     - name: Reya Stalin
-      role: Role TBA
+      role: VP Graduate Studies
       photo: /assets/team/reya_stalin.JPG
       bio:
