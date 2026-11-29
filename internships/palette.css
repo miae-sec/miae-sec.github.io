@@ -7,4 +7,9 @@
   --light-grey: #cecfd1;
   --surface: #f2f4f6;
   --text: #333333;
+  --badge-width: 150px;
+  --badge-height: 42px;
+  --badge-font-size: 13px;
+  --badge-line-height: 15px;
+  --badge-padding: 8px;
 }

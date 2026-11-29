@@ -75,7 +75,7 @@ class GreenhouseFixture:
 
 def greenhouse_post(identifier, location, content):
     return {
-        "id": identifier, "title": f"Avionics Intern {identifier} (Fall 2027)",
+        "id": identifier, "title": f"Electrical Engineering Intern {identifier} (Fall 2027)",
         "location": {"name": location}, "content": content,
         "absolute_url": f"{GREENHOUSE}/jobs/{identifier}",
     }

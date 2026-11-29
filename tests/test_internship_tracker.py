@@ -143,7 +143,7 @@ def test_french_paid_placement_fields_and_multiple_disciplines(role):
     assert record["extension_possible"] == "Yes"
     assert record["security_clearance"] == "Vous devez être admissible à obtenir une cote de sécurité Secret."
     assert set(record["disciplines"]) == {
-        "Avionics", "Mechanical Engineering", "Electrical Engineering", "Aerospace Engineering", "Mathematics", "Physics",
+        "Mechanical Engineering", "Electrical Engineering", "Aerospace Engineering", "Mathematics", "Physics",
     }
     assert record["undergraduate_required"] == "Yes"
     assert record["return_to_school"] == "Yes"

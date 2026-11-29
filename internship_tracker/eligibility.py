@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from datetime import date
 
-from .disciplines import discipline_evidence
+from .disciplines import PROGRAMS, discipline_evidence
 from .text import compact, fold
 
 PLACEMENT = re.compile(r"\b(?:intern(?:ship)?s?|co[ -]?op|stagiaires?|work[ -]term|student placement|placement etudiant)\b")
@@ -548,7 +548,8 @@ def missing_required_fields(record):
         ),
         "work_term": isinstance(term, str) and WORK_TERM_VALUE.fullmatch(term),
         "disciplines": isinstance(disciplines, list) and bool(disciplines) and all(
-            meaningful_text(label) for label in disciplines
+            isinstance(label, str) and label in PROGRAMS and record.get("discipline_evidence", {}).get(label)
+            for label in disciplines
         ),
     }
     return [field for field in REQUIRED_FIELDS if not values[field]]

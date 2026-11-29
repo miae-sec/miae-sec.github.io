@@ -6,6 +6,16 @@
       "application_deadline": null,
       "application_url": "https://secure.collage.co/jobs/nordspace/64697/apply",
       "company": "NordSpace",
+      "discipline_evidence": {
+        "Systems Engineering": [
+          {
+            "basis": "relevance",
+            "kind": "title",
+            "text": "Space Systems Engineering Intern",
+            "url": "https://secure.collage.co/jobs/nordspace/64697"
+          }
+        ]
+      },
       "disciplines": [
         "Systems Engineering"
       ],
@@ -41,6 +51,16 @@
       "application_deadline": null,
       "application_url": "https://secure.collage.co/jobs/nordspace/64869/apply",
       "company": "NordSpace",
+      "discipline_evidence": {
+        "Systems Engineering": [
+          {
+            "basis": "relevance",
+            "kind": "title",
+            "text": "Launch Systems Engineering Intern",
+            "url": "https://secure.collage.co/jobs/nordspace/64869"
+          }
+        ]
+      },
       "disciplines": [
         "Systems Engineering"
       ],
@@ -83,20 +103,23 @@
       "discipline_evidence": {
         "Computer Science": [
           {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Enrolled in Bachelor’s degree in Computer Science or equivalent",
             "url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c"
           }
         ],
         "Software Engineering": [
           {
+            "basis": "relevance",
             "kind": "title",
             "text": "Software Engineering Intern (January 2027)",
             "url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c"
           },
           {
+            "basis": "relevance",
             "kind": "responsibilities",
-            "text": "We’re on the hunt for a top-tier Software Engineering Intern who will assist in developing and maintaining high-performance backend services and infrastructure. You will work closely with cross-functional teams such as satellite operations, ground stations and software development to build scalable applications that support the development, testing, and operation of our satellites and mission control software. You will be trusted from day-one to get hands on with the breadth of our software stack.",
+            "text": "Support design and development of reliable, high-quality software related to operating Kepler’s satellite network infrastructure and mission control software automation",
             "url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c"
           }
         ]
@@ -152,33 +175,24 @@
       "discipline_evidence": {
         "Electrical Engineering": [
           {
+            "basis": "relevance",
             "kind": "title",
             "text": "Electrical Engineering Intern Summer 2027",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
-          },
-          {
-            "kind": "responsibilities",
-            "text": "As a Electrical Engineering Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to support the Space Systems Division in bringing new reaction wheel and star tracker products to market as well as supporting implementation of new electronics design software. The Electrical Engineering team is responsible for the development, test and maintenance of all the flight electronics in our reaction wheel and star tracker products.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
-          }
-        ],
-        "Engineering": [
-          {
-            "kind": "qualifications",
-            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
           }
         ],
         "Mathematics": [
           {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
           }
         ],
         "Physics": [
           {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
           }
@@ -186,7 +200,6 @@
       },
       "disciplines": [
         "Electrical Engineering",
-        "Engineering",
         "Physics",
         "Mathematics"
       ],
@@ -237,24 +250,22 @@
       "discipline_evidence": {
         "Aerospace Engineering": [
           {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Must be enrolled in a bachelor’s program in mechanical or aerospace engineering and have at least one semester of school remaining post internship",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
           }
         ],
         "Mechanical Engineering": [
           {
+            "basis": "relevance",
             "kind": "title",
             "text": "Mechanical Engineering Intern Summer 2027",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
           },
           {
-            "kind": "responsibilities",
-            "text": "As a Mechanical Engineering Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to support the team responsible for the development, test, and maintenance of all mechanical aspects of our reaction wheel and star tracker products.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
-          },
-          {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Must be enrolled in a bachelor’s program in mechanical or aerospace engineering and have at least one semester of school remaining post internship",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
           }
@@ -309,53 +320,17 @@
       "application_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003",
       "company": "Rocket Lab Corporation",
       "discipline_evidence": {
-        "Business": [
-          {
-            "kind": "qualifications",
-            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
-          }
-        ],
-        "Business Development": [
-          {
-            "kind": "title",
-            "text": "Business Development Intern Spring 2027",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
-          },
-          {
-            "kind": "responsibilities",
-            "text": "As a Business Development Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to assist the team in tracking and responding to customer technical questions about our Attitude Determination and Control System (ADCS) products, assisting with proposal preparation, and tracking sales opportunities using Salesforce. The Business Development team is responsible for connecting customers across government and commercial sectors with our industry leading mission solutions spanning launch and space systems.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
-          }
-        ],
-        "Engineering": [
-          {
-            "kind": "qualifications",
-            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
-          }
-        ],
         "Physics": [
           {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
-          }
-        ],
-        "Systems Engineering": [
-          {
-            "kind": "qualifications",
-            "text": "Familiarity with Systems Engineering",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
           }
         ]
       },
       "disciplines": [
-        "Business Development",
-        "Engineering",
-        "Physics",
-        "Business",
-        "Systems Engineering"
+        "Physics"
       ],
       "duration": null,
       "extension_possible": null,
@@ -402,53 +377,17 @@
       "application_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003",
       "company": "Rocket Lab Corporation",
       "discipline_evidence": {
-        "Business": [
-          {
-            "kind": "qualifications",
-            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
-          }
-        ],
-        "Business Development": [
-          {
-            "kind": "title",
-            "text": "Business Development Intern Summer 2027",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
-          },
-          {
-            "kind": "responsibilities",
-            "text": "As a Business Development Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to assist the team in tracking and responding to customer technical questions about our Attitude Determination and Control System (ADCS) products, assisting with proposal preparation, and tracking sales opportunities using Salesforce. The Business Development team is responsible for connecting customers across government and commercial sectors with our industry leading mission solutions spanning launch and space systems.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
-          }
-        ],
-        "Engineering": [
-          {
-            "kind": "qualifications",
-            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
-          }
-        ],
         "Physics": [
           {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
-          }
-        ],
-        "Systems Engineering": [
-          {
-            "kind": "qualifications",
-            "text": "Familiarity with Systems Engineering",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
           }
         ]
       },
       "disciplines": [
-        "Business Development",
-        "Engineering",
-        "Physics",
-        "Business",
-        "Systems Engineering"
+        "Physics"
       ],
       "duration": null,
       "extension_possible": null,
@@ -495,53 +434,26 @@
       "application_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003",
       "company": "Rocket Lab Corporation",
       "discipline_evidence": {
-        "Engineering": [
-          {
-            "kind": "qualifications",
-            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
-          }
-        ],
-        "Manufacturing Engineering": [
-          {
-            "kind": "qualifications",
-            "text": "Manufacturing engineering experience",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
-          }
-        ],
         "Mathematics": [
           {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
           }
         ],
         "Physics": [
           {
-            "kind": "qualifications",
+            "basis": "explicit_education",
+            "kind": "education",
             "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
-          }
-        ],
-        "Quality Engineering": [
-          {
-            "kind": "title",
-            "text": "Quality Engineering Intern Spring 2027",
-            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
-          },
-          {
-            "kind": "responsibilities",
-            "text": "As a Quality Engineering Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to support the Space Systems Division in improving non-conformance documentation, configuration management, procurement tracking, and incoming part inspection. Quality Engineering Interns will gain valuable experience in quality management systems as well as dealing with quality control issues specific to the aerospace industry.",
             "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
           }
         ]
       },
       "disciplines": [
-        "Quality Engineering",
-        "Engineering",
         "Physics",
-        "Mathematics",
-        "Manufacturing Engineering"
+        "Mathematics"
       ],
       "duration": null,
       "extension_possible": null,
@@ -590,50 +502,15 @@
       "discipline_evidence": {
         "Data Science": [
           {
+            "basis": "relevance",
             "kind": "title",
             "text": "Data Science Intern",
-            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
-          },
-          {
-            "kind": "qualifications",
-            "text": "You are familiar with data science libraries/packages such as scikit-learn, pandas, and matplotlib OR familiar with GIS fundamentals and interested in upskilling your software development skills.",
-            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
-          },
-          {
-            "kind": "responsibilities",
-            "text": "Develop machine learning models using data science fundamentals.",
-            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
-          }
-        ],
-        "Geographic Information Systems (GIS)": [
-          {
-            "kind": "qualifications",
-            "text": "You are familiar with data science libraries/packages such as scikit-learn, pandas, and matplotlib OR familiar with GIS fundamentals and interested in upskilling your software development skills.",
-            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
-          },
-          {
-            "kind": "responsibilities",
-            "text": "Gain familiarity with geographic information systems (GIS) and hyperspectral geospatial datasets.",
-            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
-          }
-        ],
-        "Machine Learning": [
-          {
-            "kind": "qualifications",
-            "text": "You are excited about AI and machine learning as it relates to imagery processing and data science.",
-            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
-          },
-          {
-            "kind": "responsibilities",
-            "text": "Develop machine learning models using data science fundamentals.",
             "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
           }
         ]
       },
       "disciplines": [
-        "Data Science",
-        "Geographic Information Systems (GIS)",
-        "Machine Learning"
+        "Data Science"
       ],
       "duration": null,
       "extension_possible": null,
@@ -730,97 +607,75 @@
         "background": "#efe5e7",
         "border": "#ccaeb5",
         "image": "internships/badges/aerospace-engineering-2a8f3fbd.png",
+        "lines": [
+          "Aerospace",
+          "Engineering"
+        ],
         "text": "#332840"
-      },
-      "Business": {
-        "background": "#fde4e5",
-        "border": "#f9aaaf",
-        "image": "internships/badges/business-11d40417.png",
-        "text": "#5a253b"
-      },
-      "Business Development": {
-        "background": "#eff1f2",
-        "border": "#cfd3d7",
-        "image": "internships/badges/business-development-cc82902e.png",
-        "text": "#35485e"
       },
       "Computer Science": {
         "background": "#eff1f2",
         "border": "#cfd3d7",
         "image": "internships/badges/computer-science-13a5670c.png",
+        "lines": [
+          "Computer Science"
+        ],
         "text": "#35485e"
       },
       "Data Science": {
         "background": "#eff1f2",
         "border": "#cfd3d7",
         "image": "internships/badges/data-science-aa90a6f2.png",
+        "lines": [
+          "Data Science"
+        ],
         "text": "#35485e"
       },
       "Electrical Engineering": {
         "background": "#efe5e7",
         "border": "#ccaeb5",
         "image": "internships/badges/electrical-engineering-d4636d6b.png",
+        "lines": [
+          "Electrical Engineering"
+        ],
         "text": "#332840"
-      },
-      "Engineering": {
-        "background": "#efe5e7",
-        "border": "#ccaeb5",
-        "image": "internships/badges/engineering-8c85b663.png",
-        "text": "#332840"
-      },
-      "Geographic Information Systems (GIS)": {
-        "background": "#eaedf0",
-        "border": "#bfc7d1",
-        "image": "internships/badges/geographic-information-systems-gis-d3a5536a.png",
-        "text": "#283e58"
-      },
-      "Machine Learning": {
-        "background": "#eff1f2",
-        "border": "#cfd3d7",
-        "image": "internships/badges/machine-learning-dcaa8e5e.png",
-        "text": "#35485e"
-      },
-      "Manufacturing Engineering": {
-        "background": "#fde4e5",
-        "border": "#f9aaaf",
-        "image": "internships/badges/manufacturing-engineering-c5f41b07.png",
-        "text": "#5a253b"
       },
       "Mathematics": {
         "background": "#eff1f2",
         "border": "#cfd3d7",
         "image": "internships/badges/mathematics-c90e097e.png",
+        "lines": [
+          "Mathematics"
+        ],
         "text": "#35485e"
       },
       "Mechanical Engineering": {
         "background": "#eff1f2",
         "border": "#cfd3d7",
         "image": "internships/badges/mechanical-engineering-cf160160.png",
+        "lines": [
+          "Mechanical",
+          "Engineering"
+        ],
         "text": "#35485e"
       },
       "Physics": {
         "background": "#f0e6e9",
         "border": "#d1b2bc",
         "image": "internships/badges/physics-742b2745.png",
+        "lines": [
+          "Physics"
+        ],
         "text": "#372c46"
-      },
-      "Quality Engineering": {
-        "background": "#efe5e7",
-        "border": "#ccaeb5",
-        "image": "internships/badges/quality-engineering-c566c867.png",
-        "text": "#332840"
       },
       "Software Engineering": {
         "background": "#eaedf0",
         "border": "#bfc7d1",
         "image": "internships/badges/software-engineering-0c7d337a.png",
+        "lines": [
+          "Software Engineering"
+        ],
         "text": "#283e58"
-      },
-      "Systems Engineering": {
-        "background": "#fde4e5",
-        "border": "#f9aaaf",
-        "image": "internships/badges/systems-engineering-fd9a57d7.png",
-        "text": "#5a253b"
       }
     },
     "listing_order": [

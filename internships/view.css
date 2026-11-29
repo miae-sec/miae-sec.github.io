@@ -312,7 +312,7 @@ th[data-field="title"] {
 
 th[data-field="disciplines"] {
   width: 17%;
-  min-width: 11rem;
+  min-width: calc(var(--badge-width) + 1.3rem);
 }
 
 th[data-field="pay"] {
@@ -335,17 +335,20 @@ td a {
 }
 
 .discipline-badge {
-  display: inline-block;
-  max-width: 100%;
-  padding: 0.14rem 0.5rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--badge-width);
+  width: var(--badge-width);
+  height: var(--badge-height);
+  padding-block: calc((var(--badge-height) - 2 * var(--badge-line-height) - 2px) / 2);
+  padding-inline: var(--badge-padding);
   color: var(--badge-text, var(--dark-blue));
   border: 1px solid var(--badge-border, var(--light-grey));
-  border-radius: 1rem;
+  border-radius: calc(var(--badge-height) / 2);
   background: var(--badge-background, var(--surface));
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1.28;
-  overflow-wrap: anywhere;
+  font: var(--badge-font-size) / var(--badge-line-height) Arial, sans-serif;
+  text-align: center;
+  white-space: pre;
 }
 
 .mobile-label {
@@ -412,6 +415,10 @@ td a {
     padding-block: 0.85rem;
     border-top: 0;
     font-size: 1.04rem;
+  }
+
+  td[data-field="disciplines"] {
+    grid-template-columns: minmax(0, min(38%, 100% - var(--badge-width) - 0.55rem)) minmax(0, 1fr);
   }
 
   .mobile-label {

@@ -6,6 +6,7 @@ const { chromium } = require("playwright-core");
 
 const root = path.join(__dirname, "..");
 const url = process.env.MIAE_PREVIEW_URL || "http://127.0.0.1:8765/internships/";
+const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const liveData = JSON.parse(fs.readFileSync(path.join(root, "internship_data/listings.json"), "utf8"));
 const pagesDataset = "https://raw.githubusercontent.com/miae-sec/miae-sec.github.io/main/internship_data/listings.json";
 const executablePath = process.env.MIAE_BROWSER || (process.platform === "darwin"
@@ -148,7 +149,6 @@ test("the filters and position links are keyboard accessible", async () => {
 });
 
 test("the real data matches the README links and fits small screens", async () => {
-  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
   const rows = liveData.presentation.listing_order.map(key => liveData.listings[key]);
   assert.ok(rows.length);
   const page = await browser.newPage({ viewport: { width: 1440, height: 930 } });
@@ -160,11 +160,43 @@ test("the real data matches the README links and fits small screens", async () =
     const link = page.getByRole("link", { name: row.title, exact: true });
     assert.equal(await link.getAttribute("href"), row.listing_url);
     const browserRow = link.locator("xpath=ancestor::tr");
-    assert.deepEqual(await browserRow.locator(".discipline-badge").allTextContents(), row.disciplines);
+    const labels = await browserRow.locator(".discipline-badge").allTextContents();
+    assert.deepEqual(labels.map(label => label.replaceAll("\n", " ")), row.disciplines);
     for (const label of row.disciplines) {
       assert.ok(readme.includes(`![${label}](${liveData.presentation.discipline_badges[label].image})`));
     }
   }
+  const choices = await page.locator('[data-filter="discipline"] input').evaluateAll(inputs => inputs.map(input => input.value));
+  assert.deepEqual(choices.sort(), [...new Set(rows.flatMap(row => row.disciplines))].sort());
+  for (const obsolete of ["Quality Engineering", "Manufacturing Engineering", "Geographic Information Systems (GIS)",
+    "GIS", "Python", "Testing", "Manufacturing", "Machine Learning", "Business Development"]) {
+    assert.ok(!choices.includes(obsolete), obsolete);
+  }
+  const badges = await page.locator(".discipline-badge").evaluateAll(nodes => nodes.map(node => {
+    const box = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const ink = [...range.getClientRects()].filter(rect => rect.width > 0);
+    return {
+      size: [box.width, box.height, style.fontSize, style.padding],
+      lines: ink.length,
+      inBounds: ink.every(rect => rect.left >= box.left && rect.right <= box.right &&
+        rect.top >= box.top && rect.bottom <= box.bottom),
+    };
+  }));
+  assert.ok(badges.some(badge => badge.lines === 1) && badges.some(badge => badge.lines === 2));
+  for (const badge of badges) {
+    assert.deepEqual(badge.size, [150, 42, "13px", "5px 8px"]);
+    assert.ok(badge.inBounds);
+  }
+  const badgeAssets = await page.evaluate(async paths => Promise.all(paths.map(async path => {
+    const image = new Image();
+    image.src = new URL(`../${path}`, document.baseURI).href;
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  })), Object.values(liveData.presentation.discipline_badges).map(badge => badge.image));
+  assert.ok(badgeAssets.every(([width, height]) => width === 150 && height === 42));
   if (process.env.MIAE_DESKTOP_PNG) await page.screenshot({ path: process.env.MIAE_DESKTOP_PNG });
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 860 });
@@ -181,7 +213,7 @@ test("the real data matches the README links and fits small screens", async () =
   await page.close();
 });
 
-test("the Pages view picks up a weekly dataset change without changing the page files", async () => {
+test("the README destination loads the Pages shell and picks up weekly dataset changes", async () => {
   const page = await browser.newPage();
   await page.route("https://miae.ca/**", route => {
     const pathname = new URL(route.request().url()).pathname;
@@ -194,7 +226,9 @@ test("the Pages view picks up a weekly dataset change without changing the page 
     headers: { "access-control-allow-origin": "*" },
     json: { ...liveData, presentation: { ...liveData.presentation, listing_order: order } },
   }));
-  await page.goto("https://miae.ca/internships/");
+  const destination = readme.match(/\[Filter internships by location, discipline, or company →\]\((https:[^)]+)\)/)[1];
+  assert.equal(destination, "https://miae.ca/internships/");
+  await page.goto(destination);
   await page.getByText(`${firstOrder.length} of ${firstOrder.length} internships`, { exact: true }).waitFor();
 
   order = order.slice(1);
@@ -202,5 +236,26 @@ test("the Pages view picks up a weekly dataset change without changing the page 
   await page.getByText(`${order.length} of ${order.length} internships`, { exact: true }).waitFor();
   const destinations = await page.locator('tbody td[data-field="title"] a').evaluateAll(links => links.map(link => link.href));
   assert.deepEqual(destinations, order.map(id => liveData.listings[id].listing_url));
+  await page.close();
+});
+
+test("dataset failures have a distinct state from a valid empty dataset", async () => {
+  const page = await browser.newPage();
+  const pattern = "**/internship_data/listings.json";
+  await page.route(pattern, route => route.fulfill({ status: 404 }));
+  await page.goto(url);
+  await page.getByText("The internship listings could not be loaded.", { exact: true }).waitFor();
+  assert.ok(await page.getByRole("alert").isVisible());
+  assert.ok(await page.locator("#empty-state").isHidden());
+  assert.ok(await page.getByRole("form", { name: "Filter internships" }).isHidden());
+
+  await page.unroute(pattern);
+  await page.route(pattern, route => route.fulfill({
+    json: { ...liveData, listings: {}, presentation: { ...liveData.presentation, listing_order: [] } },
+  }));
+  await page.reload();
+  await page.getByRole("heading", { name: "No verified internships this week" }).waitFor();
+  assert.ok(await page.getByRole("alert").isHidden());
+  assert.ok(await page.getByRole("form", { name: "Filter internships" }).isVisible());
   await page.close();
 });

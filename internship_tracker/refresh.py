@@ -11,6 +11,7 @@ from tempfile import NamedTemporaryFile
 import fcntl
 
 from .collage import Collage
+from .disciplines import migrate_discipline_evidence
 from .eligibility import (
     CLOSED, REQUIRED_FIELDS, assess, canadian_location, fold, is_placement,
     meaningful_title, missing_required_fields, parse_deadline,
@@ -19,7 +20,7 @@ from .greenhouse import Greenhouse
 from .http import CheckError
 from .lever import Lever
 from .maritime_launch import MaritimeLaunch
-from .publication import prepare_publication
+from .publication import prepare_publication, prune_badges
 from .readme import marker_bounds, render_readme, setup_section
 from .rippling import Rippling, RipplingHosted
 
@@ -175,6 +176,8 @@ def mark_missing_fields(record):
     if missing:
         description = ", ".join(REQUIRED_FIELDS[field] for field in missing)
         record["review_reason"] = f"Required information missing or unsupported ({description})"
+        if "disciplines" in missing:
+            record["review_reason"] += ". Available official posting evidence does not support an academic program."
     return bool(missing)
 
 
@@ -346,17 +349,22 @@ def refresh(root, client, today):
         if all(not source["issues"] for source in state["sources"].values()):
             state["last_successful_refresh"] = today.isoformat()
 
-        # Enforce the publication rule for legacy records even if a source is unavailable.
+        # Recheck saved evidence when a source outage prevents a new classification.
         for key, record in list(state["listings"].items()):
+            migrate_discipline_evidence(record)
             if mark_missing_fields(record):
                 remove_listing(state, key, today, record["review_reason"])
                 review[key] = record
         for record in review.values():
+            migrate_discipline_evidence(record)
             mark_missing_fields(record)
+        for record in state["archive"]:
+            migrate_discipline_evidence(record)
         state["summary"] = summarize(state, sources, review)
         assets = prepare_publication(root, state)
         output = render_readme(content, state, sources)
         if readme.read_bytes() != content:
             raise ValueError("README.md changed during the refresh. Run the refresh again.")
         publish([*assets, (data_path, json_bytes(state)), (review_path, json_bytes(review)), (readme, output)])
+        prune_badges(root, state)
         return state

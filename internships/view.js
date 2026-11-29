@@ -64,8 +64,8 @@
   function disciplineBadges(labels, styles) {
     const group = element("div", null, "badges");
     for (const label of labels) {
-      const badge = element("span", label, "discipline-badge");
       const style = styles[label];
+      const badge = element("span", style?.lines?.join("\n") || label, "discipline-badge");
       for (const property of ["background", "border", "text"]) {
         if (style && /^#[0-9a-f]{6}$/i.test(style[property])) {
           badge.style.setProperty(`--badge-${property}`, style[property]);
@@ -109,6 +109,9 @@
 
   function showListings(data) {
     const { columns, listing_order: order, discipline_badges: badges } = data.presentation;
+    if (!Array.isArray(columns) || !columns.length || !Array.isArray(order) || !data.listings || !badges) {
+      throw new Error("Invalid internship dataset");
+    }
     const rows = order.map(id => data.listings[id]);
     const options = filterOptions(rows);
     const defaults = new Map();
@@ -197,8 +200,10 @@
     update();
   }
 
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
-  const source = local ? "../internship_data/listings.json" : main.dataset.liveSource;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const source = new URL(canonical.href).origin === window.location.origin
+    ? main.dataset.liveSource
+    : new URL("../internship_data/listings.json", document.baseURI);
   fetch(source, { cache: "no-store" })
     .then(response => {
       if (!response.ok) throw new Error("Listings unavailable");

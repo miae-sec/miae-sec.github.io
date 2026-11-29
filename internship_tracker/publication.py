@@ -3,7 +3,6 @@
 import hashlib
 import re
 from io import BytesIO
-from math import ceil
 from urllib.parse import quote, urlsplit
 
 from PIL import Image, ImageDraw, ImageFont
@@ -11,8 +10,10 @@ from PIL import Image, ImageDraw, ImageFont
 from .eligibility import canadian_location
 from .text import fold
 
-PAGES_URL = "https://miae-sec.github.io/internships/"
+PAGES_URL = "https://miae.ca/internships/"
 SITE_DIR = "internships"
+BADGE_DIMENSIONS = {"width": 150, "height": 42, "font-size": 13, "line-height": 15, "padding": 8}
+BADGE_FILE = re.compile(r"[a-z0-9-]+-[0-9a-f]{8}\.png")
 COLUMNS = {
     "title": "Position",
     "company": "Hiring company",
@@ -105,17 +106,35 @@ def badge_style(label, brand):
         "background": tint(accent, "#ffffff", 0.88),
         "border": tint(accent, "#ffffff", 0.63),
         "text": tint(accent, navy, 0.68),
+        "lines": badge_lines(label),
     }
 
 
-def badge_png(label, style):
-    font = ImageFont.load_default(size=12)
-    width, height = ceil(font.getlength(label)) + 20, 23
+def badge_lines(label):
+    font = ImageFont.load_default(size=BADGE_DIMENSIONS["font-size"])
+    capacity = BADGE_DIMENSIONS["width"] - 2 * BADGE_DIMENSIONS["padding"]
+    if font.getlength(label) <= capacity:
+        return [label]
+    words = label.split()
+    pairs = [(" ".join(words[:index]), " ".join(words[index:])) for index in range(1, len(words))]
+    lines = min(pairs, key=lambda pair: max(map(font.getlength, pair)), default=(label,))
+    if max(map(font.getlength, lines)) > capacity:
+        raise ValueError(f"Academic program does not fit on a two-line discipline badge: {label}")
+    return list(lines)
+
+
+def badge_png(style):
+    width, height = BADGE_DIMENSIONS["width"], BADGE_DIMENSIONS["height"]
+    font = ImageFont.load_default(size=BADGE_DIMENSIONS["font-size"])
+    line_height = BADGE_DIMENSIONS["line-height"]
     image = Image.new("RGBA", (width, height))
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((0, 0, width - 1, height - 1), radius=11,
+    draw.rounded_rectangle((0, 0, width - 1, height - 1), radius=height // 2,
                            fill=style["background"], outline=style["border"])
-    draw.text((width / 2, height / 2), label, fill=style["text"], font=font, anchor="mm")
+    center_y = height / 2 - (len(style["lines"]) - 1) * line_height / 2
+    for line in style["lines"]:
+        draw.text((width / 2, center_y), line, fill=style["text"], font=font, anchor="mm")
+        center_y += line_height
     output = BytesIO()
     image.save(output, format="PNG", optimize=True)
     return output.getvalue()
@@ -145,6 +164,14 @@ def prepare_publication(root, state):
     }
     css = "/* Generated from the MIAE tokens in ../style.css. */\n:root {\n"
     css += "".join(f"  --{name}: {color};\n" for name, color in brand.items())
+    css += "".join(f"  --badge-{name}: {size}px;\n" for name, size in BADGE_DIMENSIONS.items())
     assets = [(root / SITE_DIR / "palette.css", (css + "}\n").encode())]
-    assets.extend((root / style["image"], badge_png(label, style)) for label, style in badges.items())
+    assets.extend((root / style["image"], badge_png(style)) for style in badges.values())
     return assets
+
+
+def prune_badges(root, state):
+    active = {root / style["image"] for style in state["presentation"]["discipline_badges"].values()}
+    for path in (root / SITE_DIR / "badges").glob("*.png"):
+        if BADGE_FILE.fullmatch(path.name) and path not in active:
+            path.unlink()

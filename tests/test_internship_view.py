@@ -1,8 +1,9 @@
 import json
 
-from PIL import Image
+from PIL import Image, ImageFont
 
-from internship_tracker.publication import COLUMNS, PAGES_URL, location_filters
+from internship_tracker.disciplines import PROGRAMS
+from internship_tracker.publication import BADGE_DIMENSIONS, COLUMNS, PAGES_URL, badge_lines, location_filters
 from internship_tracker.readme import marker_bounds
 from internship_tracker.refresh import refresh, setup
 
@@ -25,6 +26,18 @@ def contrast(first, second):
 
     low, high = sorted((luminance(first), luminance(second)))
     return (high + 0.05) / (low + 0.05)
+
+
+def test_every_program_fits_the_same_badge_without_reducing_font_size():
+    font = ImageFont.load_default(size=BADGE_DIMENSIONS["font-size"])
+    split = {label: badge_lines(label) for label in PROGRAMS}
+    assert len(split["Mathematics"]) == 1
+    assert len(split["Human Resources Management"]) == 2
+    for label, lines in split.items():
+        assert " ".join(lines) == label
+        assert 1 <= len(lines) <= 2
+        assert all(font.getlength(line) <= BADGE_DIMENSIONS["width"] - 2 * BADGE_DIMENSIONS["padding"]
+                   for line in lines)
 
 
 def test_weekly_refresh_publishes_shared_links_locations_badges_and_columns(workspace, role):
@@ -63,7 +76,8 @@ def test_weekly_refresh_publishes_shared_links_locations_badges_and_columns(work
             assert contrast(style["text"], style["background"]) >= 4.5
             assert image_file.stat().st_size < 3500
             with Image.open(image_file) as image:
-                assert image.mode == "RGBA" and image.height == 23
+                assert image.mode == "RGBA"
+                assert image.size == (BADGE_DIMENSIONS["width"], BADGE_DIMENSIONS["height"])
                 assert image.getpixel((0, 0))[3] == 0
 
     board.web[role["applyUrl"]] = b"<main>This job is no longer available.</main>"

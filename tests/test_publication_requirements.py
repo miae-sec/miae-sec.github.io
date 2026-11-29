@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from internship_tracker.disciplines import education_programs
 from internship_tracker.eligibility import assess, work_term
 from internship_tracker.http import Response
 from internship_tracker.lever import posting
@@ -43,7 +44,9 @@ def test_rippling_full_title_supplies_discipline_without_a_discipline_field(work
     assert record["pay"] == "Not disclosed"
     assert record["disciplines"] == ["Data Science"]
     assert record["discipline_evidence"] == {
-        "Data Science": [{"text": "Data Science Intern", "kind": "title", "url": posting_url}],
+        "Data Science": [
+            {"text": "Data Science Intern", "kind": "title", "basis": "relevance", "url": posting_url},
+        ],
     }
 
 
@@ -69,6 +72,47 @@ def test_discipline_evidence_covers_titles_accepted_fields_and_responsibilities(
         "Applicants in Computer Science, Mathematics, or Physics are welcome."
     )
     assert record["discipline_evidence"]["Mathematics"][0]["url"] == role["hostedUrl"]
+    assert record["discipline_evidence"]["Electrical Engineering"][0]["basis"] == "relevance"
+    assert record["discipline_evidence"]["Mathematics"][0]["basis"] == "explicit_education"
+
+
+def test_academic_programs_are_distinct_from_job_functions_and_skills(role):
+    role["text"] = "Quality Engineering Intern (Fall 2027)"
+    role["descriptionPlain"] = (
+        "Responsibilities\nSupport testing and manufacturing. Use GIS and Python for mapping.\n"
+        "Education\nDiplôme en géographie, en génie de la géomatique ou en statistique.\n"
+        "Qualifications\nFamiliarity with Systems Engineering, Machine Learning, and GIS.\n"
+        "A degree in Mathematics or Statistics with experience in Finance."
+    )
+    role["lists"] = []
+    record = assess(posting(role), SOURCE)
+    assert record["disciplines"] == ["Geography", "Geomatics Engineering", "Statistics", "Mathematics"]
+    for excerpts in record["discipline_evidence"].values():
+        assert all(entry["kind"] == "education" and entry["basis"] == "explicit_education" for entry in excerpts)
+
+
+def test_full_program_list_with_shared_engineering_suffix_is_retained(role):
+    role["text"] = "Launch Systems Engineering Intern (Fall 2027)"
+    role["descriptionPlain"] = (
+        "Currently enrolled in a program in mechanical, electrical, aerospace, mechatronics, or robotics engineering."
+    )
+    role["lists"] = []
+    record = assess(posting(role), SOURCE)
+    assert record["disciplines"] == [
+        "Systems Engineering", "Mechanical Engineering", "Electrical Engineering", "Aerospace Engineering",
+        "Mechatronics Engineering", "Robotics Engineering",
+    ]
+    assert record["discipline_evidence"]["Systems Engineering"][0]["basis"] == "relevance"
+    assert record["discipline_evidence"]["Robotics Engineering"][0]["basis"] == "explicit_education"
+
+
+@pytest.mark.parametrize("line, expected", [
+    ("Pursuing a Physics or Mathematics degree, familiarity with Statistics.", ["Physics", "Mathematics"]),
+    ("Degree in Computer Science, knowledge of Finance and Accounting.", ["Computer Science"]),
+    ("B.Sc. in Computer Science, Geography or Geomatics.", ["Computer Science", "Geography", "Geomatics"]),
+])
+def test_program_lists_exclude_separately_listed_skills(line, expected):
+    assert list(education_programs(line)) == expected
 
 
 def complete_fixture(role):
@@ -92,7 +136,10 @@ def test_missing_mandatory_field_withholds_requisition_without_blocking_employer
     elif field == "work_term":
         role["descriptionPlain"] = "This is a student placement.\nDate posted: November 2026."
     elif field == "disciplines":
-        role["lists"] = [{"text": "Qualifications", "content": "<li>Python experience and student enrolment.</li>"}]
+        role["text"] = "Quality Engineering Intern"
+        role["lists"] = [
+            {"text": "Qualifications", "content": "<li>Python and GIS for manufacturing and quality testing.</li>"},
+        ]
 
     setup(workspace)
     board = FixtureBoard()
@@ -104,6 +151,8 @@ def test_missing_mandatory_field_withholds_requisition_without_blocking_employer
     review = json.loads((workspace / "internship_data/review.json").read_bytes())
     assert review[key(role)]["missing_fields"] == [field]
     assert review[key(role)]["posting_url"] == role["hostedUrl"]
+    if field == "disciplines":
+        assert "does not support an academic program" in review[key(role)]["review_reason"]
     assert role["hostedUrl"] not in (workspace / "README.md").read_text()
 
 
@@ -125,6 +174,36 @@ def test_live_review_retries_and_publishes_when_missing_term_arrives(workspace, 
     assert record["last_verified"] == SECOND.isoformat()
     assert state["summary"]["withheld_required_fields"] == {"total": 0, "by_field": {}}
     assert json.loads((workspace / "internship_data/review.json").read_bytes()) == {}
+
+
+@pytest.mark.parametrize("cached_program", [True, False])
+def test_outage_reclassifies_saved_evidence_without_publishing_legacy_labels(workspace, role, cached_program):
+    complete_fixture(role)
+    setup(workspace)
+    board = FixtureBoard()
+    board.add(role)
+    state = refresh(workspace, board, FIRST)
+    record = state["listings"][key(role)]
+    record["disciplines"] = ["Geographic Information Systems (GIS)"]
+    record["discipline_evidence"] = {record["disciplines"][0]: [{
+        "text": "Degree in Geography. Familiarity with GIS." if cached_program else "Familiarity with GIS.",
+        "kind": "qualifications", "url": role["hostedUrl"],
+    }]}
+    (workspace / "internship_data/listings.json").write_text(json.dumps(state))
+    board.pages[0] = 503
+    board.detail[role["id"]] = 503
+
+    result = refresh(workspace, board, SECOND)
+    assert "Geographic Information Systems (GIS)" not in result["presentation"]["discipline_badges"]
+    assert not (workspace / state["presentation"]["discipline_badges"]["Data Science"]["image"]).exists()
+    if cached_program:
+        record = result["listings"][key(role)]
+        assert record["disciplines"] == ["Geography"]
+        assert record["pending_recheck"]
+    else:
+        assert not result["listings"]
+        review = json.loads((workspace / "internship_data/review.json").read_bytes())
+        assert review[key(role)]["missing_fields"] == ["disciplines"]
 
 
 @pytest.mark.parametrize("outage", [True, False])

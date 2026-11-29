@@ -1,70 +1,112 @@
-"""Map explicitly supported fields to labels and the text that supports them."""
+"""University programs and the posting evidence that supports each one."""
 
 import re
 
 from .text import compact, fold
 
-FIELDS = {
+PROGRAMS = {
     "Mechanical Engineering": r"mechanical engineering|genie mecanique",
     "Electrical Engineering": r"electrical engineering|genie electrique",
     "Aerospace Engineering": r"(?:aerospace|aeronautical) engineering|genie (?:aerospatiale?|aeronautique)",
     "Computer Engineering": r"computer engineering|genie informatique",
     "Software Engineering": r"software engineering|genie logiciel",
     "Industrial Engineering": r"industrial engineering|genie industriel",
+    "Materials Engineering": r"materials? engineering|genie des materiaux",
+    "Materials Science": r"materials? science|sciences? des materiaux",
     "Systems Engineering": r"systems engineering|genie (?:des )?systemes|ingenierie (?:des )?systemes",
     "Chemical Engineering": r"chemical engineering|genie chimique",
     "Civil Engineering": r"civil engineering|genie civil",
-    "Quality Engineering": r"quality engineering|genie de la qualite|ingenierie (?:de la )?qualite",
-    "Manufacturing Engineering": r"manufacturing engineering|genie manufacturier|ingenierie manufacturiere",
-    "Materials": r"materials? (?:science|engineering)|(?:science|genie) des materiaux",
-    "Engineering": r"engineering student|degree in engineering|(?:study|studies) in engineering|etudes en genie|(?:engineering|genie) (?:intern|internship|stage)",
-    "Avionics": r"avionics?|avioniques?",
-    "Mathematics": r"mathematics|maths?|mathematiques",
-    "Physics": r"physics|physique",
-    "Computer Science": r"computer science|sciences? informatiques?|(?:etudes?|diplome|formation|stagiaire|stage) en informatique",
+    "Mechatronics Engineering": r"mechatronics engineering|genie mecatronique|genie de la mecatronique",
+    "Robotics Engineering": r"robotics engineering|genie robotique|genie de la robotique",
+    "Geomatics Engineering": r"geomatics engineering|genie geomatique|genie de la geomatique",
+    "Computer Science": r"computer science|sciences? informatiques?|(?<!genie )(?<!science )informatique",
     "Data Science": r"data science|sciences? des donnees",
-    "Data Engineering": r"data engineering|ingenierie des donnees",
-    "Machine Learning": r"machine learning|apprentissage (?:automatique|machine)",
-    "Geographic Information Systems (GIS)": r"geographic information systems?|systemes? d'information geographique|gis",
-    "Remote Sensing": r"remote sensing|teledetection",
-    "Applied Science": r"applied sciences?|sciences? appliquees?",
-    "Business Development": r"business development|developpement (?:des affaires|commercial)",
-    "Business": r"business (?:administration|management|disciplines?)|commerce|administration des affaires",
-    "Finance": r"finance|finances",
+    "Mathematics": r"mathematics|maths?|mathematiques",
+    "Statistics": r"statistics|statistiques?",
+    "Physics": r"physics|physique",
+    "Geography": r"geography|geographie",
+    "Geomatics": r"geomatics(?! engineering)|(?<!genie )(?<!genie de la )geomatique",
+    "Business Administration": r"business administration|administration des affaires",
+    "Commerce": r"commerce",
     "Accounting": r"accounting|comptabilite",
+    "Finance": r"finance|finances",
+    "Marketing": r"marketing|mercatique",
     "Economics": r"economics|sciences? economiques?",
-    "Human Resources": r"human resources|ressources humaines",
-    "Supply Chain": r"supply chain(?: management)?|chaine d'approvisionnement",
+    "Human Resources Management": r"human resources management|gestion des ressources humaines",
+    "Supply Chain Management": r"supply chain management|gestion de la chaine d'approvisionnement",
     "Operations Management": r"operations management|gestion des operations",
     "Information Technology": r"information technology|technologies? de l'information",
-    "Communications": r"communications? (?:degree|program|intern)|etudes en communications?|communications? organisationnelles?",
-    "Marketing": r"marketing|mercatique",
-    "Law": r"law (?:student|degree|intern)|etudes en droit|droit",
+    "Communications": r"communications?|sciences? de la communication",
+    "Law": r"law|droit",
 }
-FIELD_PATTERNS = {
-    label: re.compile(rf"\b(?:{pattern})\b") for label, pattern in FIELDS.items()
+PROGRAM_PATTERNS = {
+    label: re.compile(rf"\b(?:{pattern})\b") for label, pattern in PROGRAMS.items()
 }
 ENGINEERING_ALIASES = {
     "mechanical": "Mechanical Engineering", "mecanique": "Mechanical Engineering",
     "electrical": "Electrical Engineering", "electrique": "Electrical Engineering",
     "aerospace": "Aerospace Engineering", "aeronautical": "Aerospace Engineering",
     "aerospatial": "Aerospace Engineering", "aerospatiale": "Aerospace Engineering",
-    "aeronautique": "Aerospace Engineering", "computer": "Computer Engineering",
-    "informatique": "Computer Engineering", "software": "Software Engineering",
-    "logiciel": "Software Engineering", "industrial": "Industrial Engineering",
-    "industriel": "Industrial Engineering", "systems": "Systems Engineering",
-    "materials": "Materials", "chemical": "Chemical Engineering", "chimique": "Chemical Engineering",
-    "civil": "Civil Engineering", "manufacturing": "Manufacturing Engineering",
-    "manufacturier": "Manufacturing Engineering", "quality": "Quality Engineering",
+    "aeronautique": "Aerospace Engineering",
+    "computer": "Computer Engineering", "informatique": "Computer Engineering",
+    "software": "Software Engineering", "logiciel": "Software Engineering",
+    "industrial": "Industrial Engineering", "industriel": "Industrial Engineering",
+    "materials": "Materials Engineering", "systems": "Systems Engineering",
+    "chemical": "Chemical Engineering", "chimique": "Chemical Engineering",
+    "civil": "Civil Engineering", "mechatronics": "Mechatronics Engineering",
+    "mecatronique": "Mechatronics Engineering", "robotics": "Robotics Engineering",
+    "robotique": "Robotics Engineering", "geomatics": "Geomatics Engineering",
+    "geomatique": "Geomatics Engineering",
 }
 SPECIALTIES = "|".join(ENGINEERING_ALIASES)
 SEPARATOR = r"(?:\s*[,/&]\s*(?:(?:and|or|et|ou)\s+)?|\s+(?:and|or|et|ou)\s+)"
+PROGRAM_SEPARATOR = re.compile(SEPARATOR)
 SHARED_ENGINEERING = re.compile(
     rf"\b(?:(?:{SPECIALTIES})(?:{SEPARATOR}(?:{SPECIALTIES}))+\s+engineering|"
     rf"genies?\s+(?:{SPECIALTIES})(?:{SEPARATOR}(?:{SPECIALTIES}))+)\b"
 )
 SPECIALTY_PATTERN = re.compile(rf"\b(?:{SPECIALTIES})\b")
-DUTY_FIELDS = {
+
+# Require a connection to academic study before interpreting a qualification as a program.
+EDUCATION_LEAD = re.compile(
+    r"\b(?:(?:degrees?|diplomas?|program(?:me)?s?|majors?|fields? of study|bachelor(?:'s)?|master(?:'s)?|phd)\s+(?:in|of)"
+    r"|(?:enrolled|enrolment|students?|applicants?|candidates?)\s+(?:in|from)"
+    r"|(?:studying|majoring in|pursuing)|(?:[bm]\.?\s*sc\.?|[bm]\.?\s*eng\.?)\s+in"
+    r"|(?:diplomes?|baccalaureats?|maitrises?|doctorats?|programmes?|formations?|etudes?)\s+(?:en|de)"
+    r"|(?:domaines? d'etudes|accepted (?:majors|programs?))\s*:)"
+    r"\s*"
+)
+EDUCATION_END = re.compile(
+    r"[;.!?]|(?:,\s*|\b(?:and|with|as well as)\s+)(?:experience|knowledge|skills|"
+    r"familiarity|proficiency|ability)\b|\b(?:and have|and be|with at least|plus|"
+    r"et (?:avoir|etre|une experience|des connaissances)|avec (?:experience|au moins))\b"
+)
+DEGREE_SUFFIX = re.compile(r"^\s+(?:degree|diploma|program(?:me)?|major)\b")
+ACADEMIC_LIST_STOP = re.compile(
+    r"\b(?:degree|diploma|program(?:me)?|enrolled|pursuing|students?|studying|"
+    r"diplome|baccalaureat|maitrise|programme|formation|etudes|inscrit)\b"
+)
+RESPONSIBILITIES = re.compile(
+    r"^(?:[•*–-]\s*)?(?:what (?:you'll do|you will (?:do|be doing))|"
+    r"(?:your |key |core |primary |main )?(?:responsibilities|duties)|"
+    r"(?:principales? )?(?:responsabilites|taches|missions)|ce que vous ferez)\s*:?$"
+)
+SECTION_END = re.compile(
+    r"^(?:[•*–-]\s*)?(?:qualifications?|(?:minimum |preferred |required )?requirements?|"
+    r"(?:required |preferred )?skills|education|what (?:you'll bring|we're looking for)|"
+    r"who you are|exigences|profil recherche|formation|prerequis|about|benefits|compensation|"
+    r"our (?:company|team|mission)|avantages|remuneration)\s*:?$"
+)
+EDUCATION_HEADING = re.compile(
+    r"^(?:education(?: and qualifications)?|academic (?:requirements|qualifications)|"
+    r"formation(?: requise)?|exigences scolaires)\s*:?$"
+)
+DUTY_START = re.compile(
+    r"^(?:[•*–-]\s*)?(?:(?:you (?:will|'ll) |the (?:intern|student) will |vous )?"
+    r"(?:design|develop|build|implement|maintain|test|validate|concevoir|developper|tester)\b)"
+)
+# These tasks describe substantive work in a program, even if the posting does not name it.
+DUTY_PROGRAMS = {
     "Electrical Engineering": re.compile(
         r"\b(?:design|develop|test|validate|concevoir|developper|tester)\w*\b[^.;]{0,60}"
         r"\b(?:circuits?|circuit boards?|pcbs?|cartes electroniques?|circuits? imprimes?)\b"
@@ -74,95 +116,122 @@ DUTY_FIELDS = {
         r"\b(?:mechanical assemblies|mechanical components|mecanismes|composants mecaniques)\b"
     ),
     "Software Engineering": re.compile(
-        r"(?:^|[.!?]\s+|\b(?:will|to|and|assist in|responsible for)\s+)"
-        r"(?:design|build|develop|maintain|implement|concevoir|developper|maintenir)(?:s|ing|ed)?\b[^.;]{0,55}"
+        r"\b(?:design|build|develop|maintain|implement|concevoir|developper|maintenir)\w*\b[^.;]{0,55}"
         r"\b(?:software|backend services|applications logicielles|logiciels?)\b"
     ),
 }
-SOFTWARE_DEVELOPMENT = re.compile(r"\b(?:software develop(?:er|ment)|developpement logiciel)\b")
-GENERAL_ENGINEERING = re.compile(r"\b(?:engineering|genie)\b")
-RESPONSIBILITIES = re.compile(
-    r"^(?:\d+\.\s*)?(?:[•*–-]\s*)?(?:what (?:you.ll do|you will (?:do|be doing))|"
-    r"(?:your |key |core |primary |main )?(?:responsibilities|duties)|"
-    r"(?:principales? )?(?:responsabilites|taches|missions)|ce que vous ferez)\b"
-)
-QUALIFICATION_HEADING = re.compile(
-    r"^(?:[•*–-]\s*)?(?:qualifications?|(?:minimum |preferred |required )?requirements?|"
-    r"(?:required |preferred )?skills|education|what (?:you.ll bring|we.re looking for)|"
-    r"what .+ expects from you|who you are|exigences|profil recherche|formation|prerequis)\b"
-)
-OTHER_HEADING = re.compile(
-    r"^(?:about|benefits|compensation|our (?:company|team|mission)|what (?:we offer|to expect)|"
-    r"a propos|avantages|remuneration|a propos de nous)\b"
-)
-ACADEMIC_FIELD = re.compile(
-    r"\b(?:degree|diploma|student(?:s)? in|enrolled|pursuing|fields? of study|major(?:ing)? in|"
-    r"(?:applicants|candidates|students) (?:from|in|studying)|background in|diplome|baccalaureat|"
-    r"inscri[tp]\w*|etudes? en|formation en|domaines? d.etudes)\b"
-)
-DUTY = re.compile(
-    r"^(?:[•*–-]\s*)?(?:(?:you (?:will|ll) |the (?:intern|student) will |vous )?"
-    r"(?:design|develop|analy[sz]e|assist|build|implement|conduct|support|maintain|test|validate|"
-    r"collaborate|research|gain|contribute|concevoir|developper|analyser|participer|soutenir|tester)\b)"
-    r"|\b(?:you(?:'ll| will)|your role|the intern will|vous (?:allez|contribuerez|travaillerez))\b"
-)
+SOFTWARE_TITLE = re.compile(r"\b(?:software develop(?:er|ment)|developpement logiciel)\b")
 
 
-def field_mentions(text, kind):
-    normalized = fold(text)
+def program_mentions(text):
     matches = [
-        (match.start(), label) for label, pattern in FIELD_PATTERNS.items()
-        if (match := pattern.search(normalized))
+        (match.start(), match.end(), label) for label, pattern in PROGRAM_PATTERNS.items()
+        for match in pattern.finditer(text)
     ]
-    for phrase in SHARED_ENGINEERING.finditer(normalized):
+    shared = list(SHARED_ENGINEERING.finditer(text))
+    for phrase in shared:
         matches.extend(
-            (item.start(), ENGINEERING_ALIASES[item[0]])
-            for item in SPECIALTY_PATTERN.finditer(normalized, phrase.start(), phrase.end())
+            (item.start(), item.end(), ENGINEERING_ALIASES[item[0]])
+            for item in SPECIALTY_PATTERN.finditer(text, phrase.start(), phrase.end())
         )
-    if kind == "responsibilities":
-        matches.extend(
-            (match.start(), label) for label, pattern in DUTY_FIELDS.items()
-            if (match := pattern.search(normalized))
-        )
-    academic = kind == "qualifications" and ACADEMIC_FIELD.search(normalized)
-    if kind != "qualifications" or academic:
-        if match := SOFTWARE_DEVELOPMENT.search(normalized):
-            matches.append((match.start(), "Software Engineering"))
-    if academic and (match := GENERAL_ENGINEERING.search(normalized)):
-        matches.append((match.start(), "Engineering"))
-    if any(label != "Engineering" and label.endswith("Engineering") for _, label in matches):
-        matches = [(position, label) for position, label in matches if label != "Engineering"]
+    # An engineering specialty within a shared list does not also name the non-engineering program.
+    matches = [
+        (start, end, label) for start, end, label in matches
+        if label not in ("Computer Science", "Geomatics")
+        or not any(phrase.start() <= start < phrase.end() for phrase in shared)
+    ]
+    return sorted(matches)
+
+
+def education_programs(text):
+    normalized = fold(text)
+    matches = []
+    for cue in EDUCATION_LEAD.finditer(normalized):
+        end = EDUCATION_END.search(normalized, cue.end())
+        scope = normalized[cue.end():end.start() if end else len(normalized)]
+        # A degree cue can follow a more general enrolment cue. Use the narrower one.
+        if another := EDUCATION_LEAD.search(scope):
+            scope = scope[:another.start()]
+        matches.extend((cue.end() + start, label) for start, _, label in program_mentions(scope)
+                       if not ACADEMIC_LIST_STOP.search(scope[:start]))
+    mentions = program_mentions(normalized)
+    for index, (start, end, label) in enumerate(mentions):
+        if not DEGREE_SUFFIX.match(normalized[end:]):
+            continue
+        matches.append((start, label))
+        cursor = start
+        for earlier_start, earlier_end, earlier_label in reversed(mentions[:index]):
+            if earlier_end > cursor:
+                continue
+            if not PROGRAM_SEPARATOR.fullmatch(normalized[earlier_end:cursor]):
+                break
+            matches.append((earlier_start, earlier_label))
+            cursor = earlier_start
     return dict.fromkeys(label for _, label in sorted(matches))
 
 
 def discipline_evidence(title, lines, qualification_lines, url):
-    """Keep one directly supporting excerpt per field and evidence type."""
-    by_field = {}
-    qualifications = {compact(line) for line in qualification_lines}
+    """Keep an official excerpt for each supported program and evidence type."""
+    by_program = {}
 
-    def record(text, kind):
-        for label in field_mentions(text, kind):
-            excerpts = by_field.setdefault(label, {})
-            excerpts.setdefault(kind, {"text": text, "kind": kind, "url": url})
+    def record(labels, text, kind, basis):
+        for label in labels:
+            evidence = by_program.setdefault(label, {})
+            evidence.setdefault(kind, {"text": text, "kind": kind, "basis": basis, "url": url})
 
-    record(title, "title")
+    normalized_title = fold(title)
+    labels = [label for _, _, label in program_mentions(normalized_title)]
+    if SOFTWARE_TITLE.search(normalized_title):
+        labels.append("Software Engineering")
+    record(labels, title, "title", "relevance")
+
     section = None
-    for text in lines:
+    qualifications = dict.fromkeys(compact(line) for line in qualification_lines)
+    for text in dict.fromkeys([*lines, *qualifications]):
         normalized = fold(text)
-        if len(text) < 90 and RESPONSIBILITIES.search(normalized):
+        if RESPONSIBILITIES.fullmatch(normalized):
             section = "responsibilities"
             continue
-        if len(text) < 90 and QUALIFICATION_HEADING.search(normalized) and not ACADEMIC_FIELD.search(normalized):
-            section = "qualifications"
+        if EDUCATION_HEADING.fullmatch(normalized):
+            section = "education"
             continue
-        if len(text) < 90 and OTHER_HEADING.search(normalized):
+        if SECTION_END.fullmatch(normalized):
             section = None
             continue
-        if text in qualifications or ACADEMIC_FIELD.search(normalized) or section == "qualifications":
-            record(text, "qualifications")
-        elif section == "responsibilities" or DUTY.search(normalized):
-            record(text, "responsibilities")
-    # Some Lever qualification lists are presented separately from the main posting body.
-    for text in qualification_lines:
-        record(compact(text), "qualifications")
-    return {label: list(excerpts.values()) for label, excerpts in by_field.items()}
+        academic = education_programs(text)
+        if section == "education" and not academic:
+            mentions = program_mentions(normalized)
+            if mentions and mentions[0][0] == 0 and not EDUCATION_END.search(normalized.rstrip(".")):
+                # A standalone list directly under an education heading can name degrees
+                # without repeating the degree qualifier on each line.
+                _, end, _ = mentions[0]
+                rest = normalized[end:].strip()
+                if not rest or re.match(r"^(?:[,/&]|and\b|or\b|et\b|ou\b)", rest):
+                    academic = [label for _, _, label in mentions]
+        record(academic, text, "education", "explicit_education")
+        if not academic and text not in qualifications and (section == "responsibilities" or DUTY_START.search(normalized)):
+            relevance = [label for label, pattern in DUTY_PROGRAMS.items() if pattern.search(normalized)]
+            record(relevance, text, "responsibilities", "relevance")
+
+    return {label: list(excerpts.values()) for label, excerpts in by_program.items()}
+
+
+def migrate_discipline_evidence(record):
+    """Recheck legacy labels against stored excerpts while a full recheck is pending."""
+    labels = record.get("disciplines") or []
+    evidence = record.get("discipline_evidence") or {}
+    if not labels or all(
+        label in PROGRAMS and evidence.get(label) and all(
+            entry.get("basis") in ("explicit_education", "relevance") for entry in evidence[label]
+        ) for label in labels
+    ):
+        return
+    excerpts = [entry for entries in evidence.values() for entry in entries if entry.get("text")]
+    duties = [entry["text"] for entry in excerpts if entry.get("kind") == "responsibilities"]
+    academic = [entry["text"] for entry in excerpts if entry.get("kind") in ("education", "qualifications")]
+    checked = discipline_evidence(
+        record.get("title") or "", ["Responsibilities", *duties, "Qualifications", *academic],
+        academic, record["posting_url"],
+    )
+    record["disciplines"] = list(checked)
+    record["discipline_evidence"] = checked
