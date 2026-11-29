@@ -94,11 +94,16 @@ def key(role):
     return f"{SOURCE['id']}:{role['id']}"
 
 
-def test_setup_then_two_refreshes_preserve_populated_readme(workspace, role):
+def test_weekly_transition_preserves_readme_and_handles_new_closed_and_pending_roles(workspace, role, monkeypatch):
+    monkeypatch.setattr(lever, "PAGE_SIZE", 3)
     board = FixtureBoard()
     kept = variant(role, 2, text="Stage en avionique (Automne 2027)")
+    pending = variant(role, 3, text="Stage en aéronautique (Automne 2027)")
+    added = variant(role, 4, text="Stage en génie mécanique (Automne 2027)")
     board.add(role)
     board.add(kept)
+    board.add(pending)
+    board.pages[3] = []
     readme = workspace / "README.md"
     setup(workspace)
     initial = readme.read_bytes()
@@ -109,9 +114,22 @@ def test_setup_then_two_refreshes_preserve_populated_readme(workspace, role):
     assert readme.read_bytes() == initial
 
     state = refresh(workspace, board, FIRST)
-    assert set(state["listings"]) == {key(role), key(kept)}
+    assert set(state["listings"]) == {key(role), key(kept), key(pending)}
+    assert state["last_successful_refresh"] == FIRST.isoformat()
     first = readme.read_bytes()
+
+    data = workspace / "internship_data" / "listings.json"
+    previous = json.loads(data.read_bytes())
+    previous["presentation"] = {"listing_order": list(previous["listings"])}
+    for record in previous["listings"].values():
+        record["location_filters"] = {"region:QC": {"label": "Québec"}}
+    data.write_text(json.dumps(previous))
+
+    board.add(added, discover=False)
+    pool = variant(role, 5, text="Internship Talent Pool")
+    board.pages = {0: [kept, kept, pool], 3: [added]}
     board.web[role["applyUrl"]] = "<main>Cette offre n’est plus disponible.</main>".encode()
+    board.web[pending["applyUrl"]] = 503
     board.requests.clear()
     state = refresh(workspace, board, SECOND)
     second = readme.read_bytes()
@@ -128,10 +146,25 @@ def test_setup_then_two_refreshes_preserve_populated_readme(workspace, role):
         line for line in second.splitlines() if kept["text"].encode() in line
     ]
     assert kept["text"].encode() in second
-    assert set(state["listings"]) == {key(kept)}
+    assert set(state["listings"]) == {key(kept), key(pending), key(added)}
+    assert json.loads(data.read_bytes()) == state
+    assert "presentation" not in state
+    assert all("location_filters" not in record for record in (*state["listings"].values(), *state["archive"]))
     assert state["archive"][0]["removed_on"] == SECOND.isoformat()
     assert "closed" in state["archive"][0]["removal_reason"]
-    assert kept["hostedUrl"] in board.requests and kept["applyUrl"] in board.requests
+    assert set(board.requests) >= {
+        item[field] for item in (role, kept, pending, added) for field in ("hostedUrl", "applyUrl")
+    }
+    assert any("skip=3" in url for url in board.requests)
+    assert state["listings"][key(added)]["first_seen"] == SECOND.isoformat()
+    assert second.index(added["applyUrl"].encode()) < second.index(kept["applyUrl"].encode())
+    assert state["listings"][key(pending)]["last_verified"] == FIRST.isoformat()
+    assert state["listings"][key(pending)]["pending_recheck"]
+    assert f"]({pending['applyUrl']}) †".encode() in second
+    assert state["last_successful_refresh"] == FIRST.isoformat()
+    assert state["last_attempt"] == SECOND.isoformat()
+    assert state["summary"]["sources_failed"] == [SOURCE["id"]]
+    assert b"1 failed or incomplete" in second
 
 
 def test_french_paid_placement_fields_and_multiple_disciplines(role):

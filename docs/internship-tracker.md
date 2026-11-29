@@ -1,6 +1,6 @@
 # Canadian Aerospace Internships maintenance
 
-The student-facing table is the final section of the root [README](../README.md). Coverage is limited to the enabled employers in the [source registry](../internship_data/sources.json).
+The tracker publishes the student-facing table in the final section of the root [README](../README.md). Position titles link to verified official applications or postings. Coverage is limited to the enabled employers in the [source registry](../internship_data/sources.json).
 
 ## Refresh locally
 
@@ -18,21 +18,6 @@ The GitHub workflow runs the same tests and refresh command. If a macOS Python i
 
 The README section is already set up in this branch. On a fresh README, run `python -m internship_tracker setup` once. The command appends the section or reuses an existing final section. A refresh requires exactly one correctly ordered pair of markers and changes only the content between them. If this check fails, repair the markers in the last section and rerun. The heading and earlier website documentation are outside the generated region.
 
-## Filter view on GitHub Pages
-
-The filter view lives at `internships/index.html`. Both views use the same ordered records in `internship_data/listings.json`, including the verified application link and every academic program and Canadian work location. The site's `style.css` provides the brand colors. The refresh generates fixed-size badge images, line breaks, and browser styles from the same dimensions in [publication.py](../internship_tracker/publication.py). It removes unused generated badge images.
-
-GitHub Pages is enabled and its `miae-sec.github.io` address redirects to `miae.ca`. The public `/internships/` route returns 404 while the page and dataset are only on `internship-scraper`. The latest Pages deployment was from `main`. To publish the repair, push the corrected branch and have a maintainer merge it into `main`, including both the page and dataset. Keep the existing source and custom domain in **Settings → Pages → Build and deployment**. After **Actions → pages build and deployment** succeeds, open [the filter page](https://miae.ca/internships/) and check that the match count appears and a filter changes the results. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
-The page on `miae.ca` reads the public `main` branch dataset on each load. Scheduled workflow commits can update both views without a new Pages build. Previews on other origins load the dataset relative to the page, so the assets and data resolve under a preview subpath. A loading error has its own state. [GitHub Pages build behavior](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#triggering-a-build-with-a-custom-workflow)
-
-From the repository root, start the local server with `python3 -m http.server 8765 --bind 127.0.0.1` and open <http://127.0.0.1:8765/internships/>. With Chrome or Chromium installed, run the browser checks in a second terminal. Set `MIAE_BROWSER` to the executable path if it differs from the default.
-
-```sh
-npm install --prefix /tmp/miae-browser-qa playwright-core
-NODE_PATH=/tmp/miae-browser-qa/node_modules node --test tests/internship_view.browser.cjs
-```
-
 ## Coverage audit
 
 A live replay of the previous configuration on November 28, 2026 checked **three of eight registered employers**. All three used Lever. The request used `mode=json`, `limit=25`, and advancing `skip` offsets with no geographic query filter. Telesat required multiple pages. The five disabled boards were outside that run.
@@ -48,7 +33,7 @@ The single published role was in Toronto. The audit found no Québec-only search
 
 ## Employer coverage
 
-These are the weekly sources. The live checks on November 28, 2026 used employer pages to establish each board and verified active requisition and application routes. Air North, Maritime Launch Services, and Canada Rocket Company had no qualifying placements and were checked with a current non-internship sample. Anodyne's board returned a verified empty list. Canada Rocket Company's active requisition and application verified the same Rippling platform.
+The refresh discovers new requisitions on the enabled boards listed here. Maintainers expand the registry by verifying employers' sources and adding or enabling their entries. The live checks on November 28, 2026 used employer pages to establish each board and verified active requisition and application routes. Air North, Maritime Launch Services, and Canada Rocket Company had no qualifying placements and were checked with a current non-internship sample. Anodyne's board returned a verified empty list. Canada Rocket Company's active requisition and application verified the same Rippling platform.
 
 | Employer | Official source | Result |
 | --- | --- | --- |
@@ -86,6 +71,7 @@ Lever and the current Rippling hosted boards use paginated public results. The t
 ## Data and verification
 
 - [listings.json](../internship_data/listings.json) records links, stable IDs, first-seen and last-verified dates, location codes, discipline evidence and pay evidence. The archive retains removed listings and the reasons they left the table. The table sorts newest first.
+- The README uses fixed-size PNG badges with the full academic program name in the image and alt text. [publication.py](../internship_tracker/publication.py) generates them using the palette in `style.css` and removes unused generated images.
 - Every published row requires an identifiable position and employer, a verified Canadian work location, a work term, and at least one supported university program. The tracker reads the full official posting and uses the verified employer for the source if the posting omits a company name. The English and French taxonomy is in [disciplines.py](../internship_tracker/disciplines.py). Each label keeps its source excerpt and link, with `explicit_education` for programs named in education criteria and `relevance` for programs supported by the title or substantive duties. A row goes to review when the official evidence supports no program.
 - The tracker publishes eligible internships with confirmed or undisclosed pay and excludes explicitly unpaid roles. `Paid – amount TBD` means the employer confirmed pay without a figure. `Not disclosed` means the tracker found no confirmation and stored no pay evidence. The weekly report lists these published roles separately. Previously withheld pay-unknown records are checked again before publication.
 - [review.json](../internship_data/review.json) holds candidate URLs, missing required fields and last-verified dates. The refresh retries these requisitions independently of discovery. The weekly summary reports withheld roles and counts each missing field. One role can contribute to several field counts. A public row can show several verified Canadian work locations. Bare `CA`, missing location fields and employer office addresses supply no evidence of a Canadian work location.
@@ -93,9 +79,10 @@ Lever and the current Rippling hosted boards use paginated public results. The t
 - The tracker rechecks the posting and its application independently of discovery. It follows available same-requisition replacements, evaluates explicit deadlines, and recognizes closure messages in English and French. Timeouts, unexpected markup and incomplete scans preserve existing listings and mark them pending. It reads the form or application instructions without submitting an application.
 - The work term comes from the advertised season or the student's stated start date. When a role specifies only a start month, January–April is Winter, May–August is Summer, and September–December is Fall. The tracker preserves explicit Spring and combined Spring/Summer terms.
 
-## Enable GitHub Actions
+## Run and monitor GitHub Actions
 
-1. Commit and push the `internship-scraper` branch to the existing repository, then have a maintainer merge it into the default branch. Include the README, tracker code, data, tests, dependency file, workflow, and filter view files under `internships/`.
-2. Open the repository's **Actions** tab. Select **Refresh Canadian aerospace internships**, click **Run workflow**, choose the default branch, and click **Run workflow** again. [GitHub's manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
-3. Verify that the test, refresh, and commit steps pass. If the push is rejected, have a maintainer check whether the repository's Actions policy and branch rules permit this workflow's `GITHUB_TOKEN` to commit to the default branch. Where the rules require a PR, use a local refresh and submit the resulting README, data, and view assets through that process.
-4. Scheduled refreshes run from the default branch on Mondays at **12:17 UTC**. The workflow serializes refreshes and commits only when generated output changes. [GitHub's schedule reference](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+1. Push the tracker branch and have a maintainer merge it into the default branch, currently `main`. Confirm that **Settings → Actions → General** permits Actions and the official checkout and Python setup actions. The [tracker workflow](../.github/workflows/internship-tracker.yml) must be on the default branch for manual and scheduled runs.
+2. With repository write access, open **Actions → Refresh Canadian aerospace internships → Run workflow**, select `main`, and click **Run workflow** again. [GitHub's manual workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+3. Open the run and inspect the test, **Discover and revalidate internships**, and **Commit README, data and badge changes** steps. The refresh log names incomplete sources and pending requisition checks. A completed run can publish a partial result with the last successful refresh date preserved. Compare that date with **Last attempted refresh** in the README and check the resulting commit. [Viewing workflow run history](https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history)
+4. If publication fails, inspect the commit step for a permission error, branch rule rejection, or a concurrent update to the branch. Rerun from the branch tip after resolving the conflict. If branch rules require review, run the tracker locally and submit the generated README, data, and badge changes in a normal pull request. The workflow uses the job's `GITHUB_TOKEN` and a normal push, subject to repository permissions and branch protections.
+5. The configured schedule is **Monday at 12:17 UTC** (`17 12 * * 1`). If the workflow is disabled, including after 60 days of inactivity in a public repository, open **Actions → Refresh Canadian aerospace internships → Enable workflow**. Confirm a manual run and check the Actions history for the next scheduled run. [Re-enabling workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows) · [Schedule reference](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)

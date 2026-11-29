@@ -3,7 +3,7 @@
 import re
 
 from .eligibility import REQUIRED_FIELDS
-from .publication import COLUMNS, PAGES_URL
+from .publication import COLUMNS
 
 HEADING = b"## Canadian Aerospace Internships"
 START = b"<!-- INTERNSHIPS:START -->"
@@ -60,9 +60,11 @@ def escape(text):
     return re.sub(r"([\\|`*_\[\]~])", r"\\\1", " ".join(safe.split()))
 
 
-def listings_text(state, sources):
-    presentation = state["presentation"]
-    rows = [state["listings"][key] for key in presentation["listing_order"]]
+def listings_text(state, sources, badges):
+    rows = sorted(state["listings"].values(), key=lambda record: (
+        record["title"].casefold(), record["company"], record["requisition_id"],
+    ))
+    rows.sort(key=lambda record: record["first_seen"], reverse=True)
     last_success = state["last_successful_refresh"] or "Pending"
     summary = state["summary"]
     counts = summary["counts"]
@@ -107,8 +109,6 @@ def listings_text(state, sources):
             lines.append(f"- {escape(row['title'])} ({escape(row['company'])})")
         lines.extend(["", "</details>", ""])
     lines.extend([
-        f"[Filter internships by location, discipline, or company →]({PAGES_URL})",
-        "",
         "| " + " | ".join(COLUMNS.values()) + " |",
         "| " + " | ".join("---" for _ in COLUMNS) + " |",
     ])
@@ -121,15 +121,14 @@ def listings_text(state, sources):
         for field in list(COLUMNS)[1:]:
             value = row.get(field)
             if field == "disciplines":
-                badges = presentation["discipline_badges"]
-                cells.append(" ".join(f"![{escape(label)}]({badges[label]['image']})" for label in value))
+                cells.append(" ".join(f"![{escape(label)}]({badges[label]})" for label in value))
                 continue
             cells.append(escape(value) if value is not None and value != "" else "N/A")
         lines.append("| " + " | ".join(cells) + " |")
     return lines
 
 
-def render_readme(content, state, sources):
+def render_readme(content, state, sources, badges):
     start, end = marker_bounds(content)
     newline = b"\r\n" if content[start-2:start] == b"\r\n" else b"\n"
-    return content[:start] + newline.join([b"", *(line.encode() for line in listings_text(state, sources)), b"", b""]) + content[end:]
+    return content[:start] + newline.join([b"", *(line.encode() for line in listings_text(state, sources, badges)), b"", b""]) + content[end:]

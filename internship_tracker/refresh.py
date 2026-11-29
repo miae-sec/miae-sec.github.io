@@ -325,6 +325,10 @@ def refresh(root, client, today):
             "last_successful_refresh": None, "sources": {}, "listings": {}, "archive": [],
         })
         review = read_json(review_path, {})
+        # Existing snapshots may include metadata from the retired interactive view.
+        state.pop("presentation", None)
+        for record in (*state["listings"].values(), *state["archive"], *review.values()):
+            record.pop("location_filters", None)
         state["last_attempt"] = today.isoformat()
 
         for source_id, source in sources.items():
@@ -361,10 +365,10 @@ def refresh(root, client, today):
         for record in state["archive"]:
             migrate_discipline_evidence(record)
         state["summary"] = summarize(state, sources, review)
-        assets = prepare_publication(root, state)
-        output = render_readme(content, state, sources)
+        badges, assets = prepare_publication(root, state["listings"])
+        output = render_readme(content, state, sources, badges)
         if readme.read_bytes() != content:
             raise ValueError("README.md changed during the refresh. Run the refresh again.")
         publish([*assets, (data_path, json_bytes(state)), (review_path, json_bytes(review)), (readme, output)])
-        prune_badges(root, state)
+        prune_badges(root, assets)
         return state

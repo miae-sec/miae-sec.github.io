@@ -134,16 +134,6 @@
       "last_verified": "2026-11-28",
       "listing_url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c/apply",
       "location": "Toronto, Ontario",
-      "location_filters": {
-        "city:toronto:ON": {
-          "group": "City",
-          "label": "Toronto, Ontario"
-        },
-        "region:ON": {
-          "group": "Province or territory",
-          "label": "Ontario"
-        }
-      },
       "minimum_semesters": null,
       "missing_fields": [],
       "paid_status": "paid",
@@ -209,16 +199,6 @@
       "last_verified": "2026-11-28",
       "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003",
       "location": "Toronto, ON",
-      "location_filters": {
-        "city:toronto:ON": {
-          "group": "City",
-          "label": "Toronto, Ontario"
-        },
-        "region:ON": {
-          "group": "Province or territory",
-          "label": "Ontario"
-        }
-      },
       "minimum_semesters": null,
       "missing_fields": [],
       "paid_status": "paid",
@@ -281,16 +261,6 @@
       "last_verified": "2026-11-28",
       "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003",
       "location": "Toronto, ON",
-      "location_filters": {
-        "city:toronto:ON": {
-          "group": "City",
-          "label": "Toronto, Ontario"
-        },
-        "region:ON": {
-          "group": "Province or territory",
-          "label": "Ontario"
-        }
-      },
       "minimum_semesters": null,
       "missing_fields": [],
       "paid_status": "paid",
@@ -338,16 +308,6 @@
       "last_verified": "2026-11-28",
       "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003",
       "location": "Toronto, ON",
-      "location_filters": {
-        "city:toronto:ON": {
-          "group": "City",
-          "label": "Toronto, Ontario"
-        },
-        "region:ON": {
-          "group": "Province or territory",
-          "label": "Ontario"
-        }
-      },
       "minimum_semesters": null,
       "missing_fields": [],
       "paid_status": "paid",
@@ -395,16 +355,6 @@
       "last_verified": "2026-11-28",
       "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003",
       "location": "Toronto, ON",
-      "location_filters": {
-        "city:toronto:ON": {
-          "group": "City",
-          "label": "Toronto, Ontario"
-        },
-        "region:ON": {
-          "group": "Province or territory",
-          "label": "Ontario"
-        }
-      },
       "minimum_semesters": null,
       "missing_fields": [],
       "paid_status": "paid",
@@ -461,16 +411,6 @@
       "last_verified": "2026-11-28",
       "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003",
       "location": "Toronto, ON",
-      "location_filters": {
-        "city:toronto:ON": {
-          "group": "City",
-          "label": "Toronto, Ontario"
-        },
-        "region:ON": {
-          "group": "Province or territory",
-          "label": "Ontario"
-        }
-      },
       "minimum_semesters": null,
       "missing_fields": [],
       "paid_status": "paid",
@@ -518,16 +458,6 @@
       "last_verified": "2026-11-28",
       "listing_url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern",
       "location": "Edmonton, AB",
-      "location_filters": {
-        "city:edmonton:AB": {
-          "group": "City",
-          "label": "Edmonton, Alberta"
-        },
-        "region:AB": {
-          "group": "Province or territory",
-          "label": "Alberta"
-        }
-      },
       "minimum_semesters": null,
       "missing_fields": [],
       "paid_status": "paid",
@@ -550,143 +480,6 @@
       "undergraduate_required": "Yes",
       "work_term": "Winter 2027"
     }
-  },
-  "presentation": {
-    "columns": [
-      {
-        "field": "title",
-        "label": "Position"
-      },
-      {
-        "field": "company",
-        "label": "Hiring company"
-      },
-      {
-        "field": "location",
-        "label": "Location"
-      },
-      {
-        "field": "work_term",
-        "label": "Work term"
-      },
-      {
-        "field": "duration",
-        "label": "Duration"
-      },
-      {
-        "field": "extension_possible",
-        "label": "Extension possible"
-      },
-      {
-        "field": "security_clearance",
-        "label": "Security clearance"
-      },
-      {
-        "field": "pay",
-        "label": "Pay"
-      },
-      {
-        "field": "disciplines",
-        "label": "Discipline(s)"
-      },
-      {
-        "field": "undergraduate_required",
-        "label": "Undergraduate required?"
-      },
-      {
-        "field": "return_to_school",
-        "label": "Must return to school afterward?"
-      },
-      {
-        "field": "minimum_semesters",
-        "label": "Minimum semesters completed"
-      }
-    ],
-    "discipline_badges": {
-      "Aerospace Engineering": {
-        "background": "#efe5e7",
-        "border": "#ccaeb5",
-        "image": "internships/badges/aerospace-engineering-2a8f3fbd.png",
-        "lines": [
-          "Aerospace",
-          "Engineering"
-        ],
-        "text": "#332840"
-      },
-      "Computer Science": {
-        "background": "#eff1f2",
-        "border": "#cfd3d7",
-        "image": "internships/badges/computer-science-13a5670c.png",
-        "lines": [
-          "Computer Science"
-        ],
-        "text": "#35485e"
-      },
-      "Data Science": {
-        "background": "#eff1f2",
-        "border": "#cfd3d7",
-        "image": "internships/badges/data-science-aa90a6f2.png",
-        "lines": [
-          "Data Science"
-        ],
-        "text": "#35485e"
-      },
-      "Electrical Engineering": {
-        "background": "#efe5e7",
-        "border": "#ccaeb5",
-        "image": "internships/badges/electrical-engineering-d4636d6b.png",
-        "lines": [
-          "Electrical Engineering"
-        ],
-        "text": "#332840"
-      },
-      "Mathematics": {
-        "background": "#eff1f2",
-        "border": "#cfd3d7",
-        "image": "internships/badges/mathematics-c90e097e.png",
-        "lines": [
-          "Mathematics"
-        ],
-        "text": "#35485e"
-      },
-      "Mechanical Engineering": {
-        "background": "#eff1f2",
-        "border": "#cfd3d7",
-        "image": "internships/badges/mechanical-engineering-cf160160.png",
-        "lines": [
-          "Mechanical",
-          "Engineering"
-        ],
-        "text": "#35485e"
-      },
-      "Physics": {
-        "background": "#f0e6e9",
-        "border": "#d1b2bc",
-        "image": "internships/badges/physics-742b2745.png",
-        "lines": [
-          "Physics"
-        ],
-        "text": "#372c46"
-      },
-      "Software Engineering": {
-        "background": "#eaedf0",
-        "border": "#bfc7d1",
-        "image": "internships/badges/software-engineering-0c7d337a.png",
-        "lines": [
-          "Software Engineering"
-        ],
-        "text": "#283e58"
-      }
-    },
-    "listing_order": [
-      "rocket-lab:7993736003",
-      "rocket-lab:7993738003",
-      "wyvern:1078629",
-      "rocket-lab:7990043003",
-      "rocket-lab:7991769003",
-      "rocket-lab:8205829003",
-      "kepler:5514238a-8301-49f1-8116-26d38ea0900c"
-    ]
   },
   "sources": {
     "aem": {

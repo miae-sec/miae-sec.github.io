@@ -6,6 +6,7 @@ from internship_tracker.disciplines import education_programs
 from internship_tracker.eligibility import assess, work_term
 from internship_tracker.http import Response
 from internship_tracker.lever import posting
+from internship_tracker.publication import BADGE_DIR
 from internship_tracker.refresh import refresh, setup
 
 from test_internship_tracker import FIRST, FIXTURES, SECOND, SOURCE, FixtureBoard, key, role, workspace
@@ -183,6 +184,7 @@ def test_outage_reclassifies_saved_evidence_without_publishing_legacy_labels(wor
     board = FixtureBoard()
     board.add(role)
     state = refresh(workspace, board, FIRST)
+    old_badge = next((workspace / BADGE_DIR).glob("data-science-*.png"))
     record = state["listings"][key(role)]
     record["disciplines"] = ["Geographic Information Systems (GIS)"]
     record["discipline_evidence"] = {record["disciplines"][0]: [{
@@ -194,8 +196,8 @@ def test_outage_reclassifies_saved_evidence_without_publishing_legacy_labels(wor
     board.detail[role["id"]] = 503
 
     result = refresh(workspace, board, SECOND)
-    assert "Geographic Information Systems (GIS)" not in result["presentation"]["discipline_badges"]
-    assert not (workspace / state["presentation"]["discipline_badges"]["Data Science"]["image"]).exists()
+    assert "Geographic Information Systems (GIS)" not in (workspace / "README.md").read_text()
+    assert not old_badge.exists()
     if cached_program:
         record = result["listings"][key(role)]
         assert record["disciplines"] == ["Geography"]

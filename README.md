@@ -56,8 +56,6 @@ Includes internships with confirmed pay or undisclosed compensation. Explicitly 
 
 **Withheld for missing required fields** 2 · Work term 2
 
-[Filter internships by location, discipline, or company →](https://miae.ca/internships/)
-
 | Position | Hiring company | Location | Work term | Duration | Extension possible | Security clearance | Pay | Discipline(s) | Undergraduate required? | Must return to school afterward? | Minimum semesters completed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Business Development Intern Spring 2027](https://job-boards.greenhouse.io/rocketlab/jobs/7993736003) | Rocket Lab Corporation | Toronto, ON | Spring 2027 | N/A | N/A | N/A | $52,000 CAD | ![Physics](internships/badges/physics-742b2745.png) | No | N/A | N/A |
