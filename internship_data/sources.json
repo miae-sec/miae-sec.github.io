@@ -1,0 +1,383 @@
+[
+  {
+    "id": "kepler",
+    "name": "Kepler Communications",
+    "careers_url": "https://kepler.space/careers/",
+    "enabled": true,
+    "collector": "lever",
+    "board": "https://jobs.lever.co/kepler",
+    "aerospace_evidence_url": "https://kepler.space/about/"
+  },
+  {
+    "id": "telesat",
+    "name": "Telesat",
+    "careers_url": "https://www.telesat.com/careers/jobs/",
+    "enabled": true,
+    "collector": "lever",
+    "board": "https://jobs.lever.co/telesat",
+    "aerospace_evidence_url": "https://www.telesat.com/careers/jobs/"
+  },
+  {
+    "id": "jssi",
+    "name": "Jet Support Services, Inc.",
+    "careers_url": "https://jetsupport.com/careers/",
+    "enabled": true,
+    "collector": "lever",
+    "board": "https://jobs.lever.co/jetsupport",
+    "aerospace_evidence_url": "https://jetsupport.com/jssi-corporate-overview/"
+  },
+  {
+    "id": "rocket-lab",
+    "name": "Rocket Lab Corporation",
+    "careers_url": "https://rocketlabcorp.com/careers.html",
+    "enabled": true,
+    "collector": "greenhouse",
+    "board": "https://job-boards.greenhouse.io/rocketlab",
+    "aerospace_evidence_url": "https://rocketlabcorp.com/careers/",
+    "coverage_regions": [
+      "ON"
+    ],
+    "discovered_via": [
+      "Requested employer"
+    ]
+  },
+  {
+    "id": "wyvern",
+    "name": "Wyvern",
+    "careers_url": "https://www.wyvern.space/company/join-us",
+    "enabled": true,
+    "collector": "rippling",
+    "board": "https://wyvern.rippling-ats.com/",
+    "aerospace_evidence_url": "https://www.wyvern.space/company/join-us",
+    "coverage_regions": [
+      "AB"
+    ],
+    "discovered_via": [
+      "Requested employer"
+    ]
+  },
+  {
+    "id": "nordspace",
+    "name": "NordSpace",
+    "careers_url": "https://www.nordspace.com/careers",
+    "enabled": true,
+    "collector": "collage",
+    "board": "https://secure.collage.co/jobs/nordspace",
+    "aerospace_evidence_url": "https://www.nordspace.com/",
+    "coverage_regions": [
+      "ON",
+      "NL"
+    ],
+    "discovered_via": [
+      "Requested employer"
+    ]
+  },
+  {
+    "id": "air-north",
+    "name": "Air North",
+    "careers_url": "https://flyairnorth.com/careers",
+    "enabled": true,
+    "collector": "greenhouse",
+    "board": "https://job-boards.greenhouse.io/airnorth",
+    "aerospace_evidence_url": "https://flyairnorth.com/careers",
+    "coverage_regions": [
+      "YT"
+    ],
+    "discovered_via": [
+      "https://natacanada.org/operator-members/"
+    ]
+  },
+  {
+    "id": "maritime-launch",
+    "name": "Maritime Launch Services",
+    "enabled": true,
+    "collector": "maritime_launch",
+    "careers_url": "https://www.maritimelaunch.com/careers",
+    "board": "https://www.maritimelaunch.com/careers",
+    "aerospace_evidence_url": "https://www.maritimelaunch.com/careers",
+    "coverage_regions": [
+      "NS"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://ac-ada.ca/members/"
+    ]
+  },
+  {
+    "id": "aem",
+    "name": "Anodyne Electronics Manufacturing",
+    "careers_url": "https://www.aem-corp.com/careers/",
+    "enabled": true,
+    "collector": "rippling_hosted",
+    "board": "https://ats.rippling.com/anodyne-electronics-manufacturing-corp/jobs",
+    "aerospace_evidence_url": "https://www.aem-corp.com/",
+    "coverage_regions": [
+      "BC"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://bcaerospacecareers.ca/aerospace-industry-in-bc/company-directory/"
+    ]
+  },
+  {
+    "id": "canada-rocket-company",
+    "name": "Canada Rocket Company",
+    "careers_url": "https://www.canadarocketcompany.com/",
+    "enabled": true,
+    "collector": "rippling_hosted",
+    "board": "https://ats.rippling.com/canada-rocket-company/jobs",
+    "aerospace_evidence_url": "https://www.canadarocketcompany.com/",
+    "coverage_regions": [
+      "ON"
+    ],
+    "discovered_via": [
+      "Official aerospace careers search"
+    ]
+  },
+  {
+    "id": "bombardier",
+    "name": "Bombardier",
+    "careers_url": "https://jobs.bombardier.com/go/Internships-%26-New-Graduate-Programs/9387201/",
+    "enabled": false,
+    "reason": "The advertised RSS feed exposed only 10 results. The category uses a JavaScript widget, and robots.txt excludes the observed application path."
+  },
+  {
+    "id": "mda",
+    "name": "MDA Space",
+    "careers_url": "https://mda.space/careers",
+    "enabled": false,
+    "reason": "The employer links to a UKG student board. Complete enumeration and application checks are unverified."
+  },
+  {
+    "id": "cae",
+    "name": "CAE",
+    "careers_url": "https://careers.cae.com/",
+    "enabled": false,
+    "reason": "No verified vacancy and application collector. The CAE Tech pay FAQ applies to that program."
+  },
+  {
+    "id": "pratt-whitney-canada",
+    "name": "Pratt & Whitney Canada",
+    "careers_url": "https://careers.rtx.com/global/en/pratt-and-whitney-canada",
+    "enabled": false,
+    "reason": "Official RTX postings were found. Complete enumeration, hiring division scoping, and application checks are unverified."
+  },
+  {
+    "id": "airbus-canada",
+    "name": "Airbus Canada",
+    "careers_url": "https://www.airbus.com/en/careers/life-at-airbus/working-here/working-at-airbus-in-canada",
+    "enabled": false,
+    "reason": "Official Canadian careers page identified. Complete vacancy and application collection is unverified."
+  },
+  {
+    "id": "cascade",
+    "name": "Cascade Aerospace",
+    "careers_url": "https://www.cascadeaerospace.com/join-the-team/",
+    "coverage_regions": [
+      "BC"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://bcaerospacecareers.ca/aerospace-industry-in-bc/company-directory/"
+    ],
+    "enabled": false,
+    "reason": "The public SuccessFactors board paginates. Its posting-specific /talentcommunity/ application route is excluded by robots.txt."
+  },
+  {
+    "id": "kf",
+    "name": "KF Aerospace",
+    "careers_url": "https://www.kfaero.ca/careers/",
+    "coverage_regions": [
+      "BC",
+      "ON",
+      "MB"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://bcaerospacecareers.ca/aerospace-industry-in-bc/company-directory/",
+      "https://mbaerospace.ca/about-us/our-members/"
+    ],
+    "enabled": false,
+    "reason": "Employer links to ADP Workforce Now. Complete collection and requisition-specific applications remain unverified."
+  },
+  {
+    "id": "de-havilland",
+    "name": "De Havilland Canada",
+    "careers_url": "https://dehavilland.com/careers/",
+    "coverage_regions": [
+      "AB",
+      "BC",
+      "ON"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://theoac.ca/page/Board_of_Directors"
+    ],
+    "enabled": false,
+    "reason": "The employer links to Dayforce. Complete pagination and application verification remain unverified."
+  },
+  {
+    "id": "calian-space",
+    "name": "Calian Space",
+    "careers_url": "https://careers.calian.com/defence/",
+    "coverage_regions": [
+      "SK",
+      "ON"
+    ],
+    "discovered_via": [
+      "https://sasktrade.com/wp-content/uploads/2025/05/Aerospace-Directory.pdf",
+      "https://ac-ada.ca/members/"
+    ],
+    "enabled": false,
+    "reason": "A live Saskatoon posting was found. The client-rendered Defence board mixes business lines. A complete feed, aerospace scope, and applicant flow remain unverified."
+  },
+  {
+    "id": "perimeter",
+    "name": "Perimeter Aviation",
+    "careers_url": "https://careers.perimeter.ca/",
+    "coverage_regions": [
+      "MB",
+      "ON"
+    ],
+    "discovered_via": [
+      "https://mbaerospace.ca/about-us/our-members/"
+    ],
+    "enabled": false,
+    "reason": "The official careers site redirects to a client-rendered Dayforce board. Its page bootstrap did not contain the vacancies."
+  },
+  {
+    "id": "standardaero",
+    "name": "StandardAero",
+    "careers_url": "https://careers.standardaero.com/",
+    "coverage_regions": [
+      "MB",
+      "PE"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://mbaerospace.ca/about-us/our-members/",
+      "https://ac-ada.ca/members/"
+    ],
+    "enabled": false,
+    "reason": "Official Oracle candidate portal identified. Complete collection and application verification remain unverified."
+  },
+  {
+    "id": "boeing",
+    "name": "Boeing",
+    "careers_url": "https://jobs.boeing.com/internships",
+    "coverage_regions": [
+      "MB",
+      "BC",
+      "ON",
+      "QC"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://mbaerospace.ca/about-us/our-members/"
+    ],
+    "enabled": false,
+    "reason": "Official internship and Winnipeg boards identified. The job search and Workday application flow remain unverified."
+  },
+  {
+    "id": "cmc",
+    "name": "CMC Electronics",
+    "careers_url": "https://careers.cmcelectronics.ca/",
+    "coverage_regions": [
+      "QC"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://aeromontreal.ca/en/membres/"
+    ],
+    "enabled": false,
+    "reason": "The official careers site returned a challenge page to the local client. No stable complete feed or application verification."
+  },
+  {
+    "id": "imp-aerospace",
+    "name": "IMP Aerospace & Defence",
+    "careers_url": "https://www.impaerospace.com/join-the-team.php",
+    "coverage_regions": [
+      "NS",
+      "NL",
+      "NB"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://ac-ada.ca/members/"
+    ],
+    "enabled": false,
+    "reason": "Employer-linked SuccessFactors list is publicly paginated. Posting-specific application paths on the host are excluded by robots.txt."
+  },
+  {
+    "id": "pal",
+    "name": "PAL Aerospace",
+    "careers_url": "https://palaerospace.com/careers/",
+    "coverage_regions": [
+      "NL",
+      "NS",
+      "ON"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://ac-ada.ca/members/"
+    ],
+    "enabled": false,
+    "reason": "Employer page exposes vacancies, but the linked ADP requisition and application flow is unverified."
+  },
+  {
+    "id": "apex",
+    "name": "Apex Industries",
+    "careers_url": "https://www.apexindustries.com/hr/",
+    "coverage_regions": [
+      "NB"
+    ],
+    "discovered_via": [
+      "https://aiac.ca/membership/member-directory/",
+      "https://ac-ada.ca/members/"
+    ],
+    "enabled": false,
+    "reason": "Recruiting pages were found. The employer-owned link and reliable aerospace division attribution remain unverified."
+  },
+  {
+    "id": "mds-coating",
+    "name": "MDS Coating Technologies",
+    "careers_url": "https://www.mdscoating.com/company/careers/",
+    "coverage_regions": [
+      "PE"
+    ],
+    "discovered_via": [
+      "https://ac-ada.ca/members/"
+    ],
+    "enabled": false,
+    "reason": "The official careers page sends applicants to Indeed. No employer-controlled public vacancy and application feed verified."
+  },
+  {
+    "id": "canadian-north",
+    "name": "Canadian North",
+    "careers_url": "https://canadiannorth.com/about/careers/",
+    "coverage_regions": [
+      "NU",
+      "NT"
+    ],
+    "discovered_via": [
+      "https://natacanada.org/operator-members/"
+    ],
+    "enabled": false,
+    "reason": "The careers page returned HTTP 403 to the local client. Complete collection and applications remain unverified."
+  },
+  {
+    "id": "avmax",
+    "name": "Avmax",
+    "careers_url": "https://www.avmax.com/careers",
+    "coverage_regions": [
+      "AB",
+      "BC",
+      "MB"
+    ],
+    "discovered_via": [
+      "Regional aerospace careers search"
+    ],
+    "enabled": false,
+    "reason": "The Canada ApplicantPro board returned an empty shell and a sampled requisition explicitly reported closure. Complete discovery and an open application remain unverified."
+  }
+]

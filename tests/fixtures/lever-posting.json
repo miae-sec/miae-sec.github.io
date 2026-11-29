@@ -1,0 +1,23 @@
+{
+  "id": "bf22f26b-ae72-425b-83eb-6df6982dafa8",
+  "text": "Stage, systèmes avioniques (Automne 2027)",
+  "country": "CA",
+  "workplaceType": "hybrid",
+  "categories": {
+    "location": "Montréal, Québec",
+    "allLocations": ["Montréal, Québec"],
+    "commitment": "Stage",
+    "department": "Systèmes spatiaux",
+    "team": "Électronique"
+  },
+  "descriptionPlain": "Contribuez au développement de systèmes avioniques.\nDurée : 8–12 mois.\nPossibilité de prolongation.\nVous devez être admissible à obtenir une cote de sécurité Secret.",
+  "additionalPlain": "Salaire : 25,50 $ à 32,00 $ CAD par heure.\nDate limite de candidature : le 30 juin 2027.",
+  "lists": [
+    {
+      "text": "Exigences",
+      "content": "<ul><li>Être inscrit au baccalauréat en génie mécanique, électrique ou aérospatial, en mathématiques ou en physique.</li><li>Vous devez retourner aux études après le stage.</li><li>Avoir terminé au moins 2 semestres.</li></ul>"
+    }
+  ],
+  "hostedUrl": "https://jobs.lever.co/test-aerospace/bf22f26b-ae72-425b-83eb-6df6982dafa8",
+  "applyUrl": "https://jobs.lever.co/test-aerospace/bf22f26b-ae72-425b-83eb-6df6982dafa8/apply"
+}

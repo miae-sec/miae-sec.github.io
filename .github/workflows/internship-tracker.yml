@@ -1,0 +1,47 @@
+name: Refresh Canadian aerospace internships
+
+'on':
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canadian-aerospace-internships
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install tracker dependencies
+        run: python -m pip install -r requirements-internships.txt
+      - name: Test tracker offline
+        run: python -m pytest -q
+      - name: Discover and revalidate internships
+        run: python -m internship_tracker refresh
+      - name: Commit changed listings
+        run: |
+          git add -- README.md internship_data/listings.json internship_data/review.json internships/palette.css
+          if [ -d internships/badges ]; then
+            git add -- internships/badges
+          fi
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Canadian aerospace internship listings"
+          git push origin "HEAD:${GITHUB_REF}"

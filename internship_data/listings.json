@@ -1,0 +1,1087 @@
+{
+  "archive": [
+    {
+      "academic_standing": "As a Space Systems Engineering Intern, you will join NordSpace’s space systems division and work directly alongside engineers developing the structures, avionics, and software systems that power our satellites and space robots. This is a hands-on role: you will be expected to contribute meaningfully to real projects from day one, not to shadow or observe. We are looking for students who are self-driven, technically curious, and eager to build things that eventually leave the planet. We strongly prefer candidates available for 8-month terms and who are in their third year of study or beyond, but shorter terms may be considered.",
+      "aerospace_evidence_url": "https://www.nordspace.com/",
+      "application_deadline": null,
+      "application_url": "https://secure.collage.co/jobs/nordspace/64697/apply",
+      "company": "NordSpace",
+      "disciplines": [
+        "Systems Engineering"
+      ],
+      "duration": "8-month",
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://secure.collage.co/jobs/nordspace/64697",
+      "location": "Markham, ON",
+      "minimum_semesters": null,
+      "paid_status": "unknown",
+      "pay": "Not disclosed",
+      "pay_evidence": null,
+      "pending_recheck": null,
+      "posting_url": "https://secure.collage.co/jobs/nordspace/64697",
+      "regions": [
+        "ON"
+      ],
+      "removal_reason": "Required information missing or unsupported (Work term)",
+      "removed_on": "2026-11-28",
+      "requisition_id": "64697",
+      "return_to_school": null,
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "nordspace",
+      "title": "Space Systems Engineering Intern",
+      "undergraduate_required": null,
+      "work_term": null
+    },
+    {
+      "academic_standing": "As a Launch Systems Engineering Intern, you will join NordSpace’s launch systems division and work directly alongside engineers developing the structures, avionics, propulsion, software and test systems that power our launch vehicles. This is a hands-on role: you will be expected to contribute meaningfully to real projects from day one, not to shadow or observe. We are looking for students who are self-driven, technically curious, and eager to build things that eventually leave the planet. We strongly prefer candidates available for 8-month terms and who are in their third year of study or beyond, but shorter terms may be considered.",
+      "aerospace_evidence_url": "https://www.nordspace.com/",
+      "application_deadline": null,
+      "application_url": "https://secure.collage.co/jobs/nordspace/64869/apply",
+      "company": "NordSpace",
+      "disciplines": [
+        "Systems Engineering"
+      ],
+      "duration": "8-month",
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://secure.collage.co/jobs/nordspace/64869",
+      "location": "Markham, ON",
+      "minimum_semesters": null,
+      "paid_status": "unknown",
+      "pay": "Not disclosed",
+      "pay_evidence": null,
+      "pending_recheck": null,
+      "posting_url": "https://secure.collage.co/jobs/nordspace/64869",
+      "regions": [
+        "ON"
+      ],
+      "removal_reason": "Required information missing or unsupported (Work term)",
+      "removed_on": "2026-11-28",
+      "requisition_id": "64869",
+      "return_to_school": null,
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "nordspace",
+      "title": "Launch Systems Engineering Intern",
+      "undergraduate_required": null,
+      "work_term": null
+    }
+  ],
+  "last_attempt": "2026-11-28",
+  "last_successful_refresh": "2026-11-28",
+  "listings": {
+    "kepler:5514238a-8301-49f1-8116-26d38ea0900c": {
+      "academic_standing": null,
+      "aerospace_evidence_url": "https://kepler.space/about/",
+      "application_deadline": null,
+      "application_url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c/apply",
+      "company": "Kepler Communications",
+      "discipline_evidence": {
+        "Computer Science": [
+          {
+            "kind": "qualifications",
+            "text": "Enrolled in Bachelor’s degree in Computer Science or equivalent",
+            "url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c"
+          }
+        ],
+        "Software Engineering": [
+          {
+            "kind": "title",
+            "text": "Software Engineering Intern (January 2027)",
+            "url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "We’re on the hunt for a top-tier Software Engineering Intern who will assist in developing and maintaining high-performance backend services and infrastructure. You will work closely with cross-functional teams such as satellite operations, ground stations and software development to build scalable applications that support the development, testing, and operation of our satellites and mission control software. You will be trusted from day-one to get hands on with the breadth of our software stack.",
+            "url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c"
+          }
+        ]
+      },
+      "disciplines": [
+        "Software Engineering",
+        "Computer Science"
+      ],
+      "duration": "4-16 months",
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c/apply",
+      "location": "Toronto, Ontario",
+      "location_filters": {
+        "city:toronto:ON": {
+          "group": "City",
+          "label": "Toronto, Ontario"
+        },
+        "region:ON": {
+          "group": "Province or territory",
+          "label": "Ontario"
+        }
+      },
+      "minimum_semesters": null,
+      "missing_fields": [],
+      "paid_status": "paid",
+      "pay": "$29.75 to $39.00 CAD / hour",
+      "pay_evidence": {
+        "text": "Hourly Rate Range: $29.75 to $39.00 CAD",
+        "url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c"
+      },
+      "pending_recheck": null,
+      "posting_url": "https://jobs.lever.co/kepler/5514238a-8301-49f1-8116-26d38ea0900c",
+      "regions": [
+        "ON"
+      ],
+      "requisition_id": "5514238a-8301-49f1-8116-26d38ea0900c",
+      "return_to_school": "Yes",
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "kepler",
+      "title": "Software Engineering Intern (January 2027)",
+      "undergraduate_required": "Yes",
+      "work_term": "Winter 2027"
+    },
+    "rocket-lab:7990043003": {
+      "academic_standing": null,
+      "aerospace_evidence_url": "https://rocketlabcorp.com/careers/",
+      "application_deadline": null,
+      "application_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003",
+      "company": "Rocket Lab Corporation",
+      "discipline_evidence": {
+        "Electrical Engineering": [
+          {
+            "kind": "title",
+            "text": "Electrical Engineering Intern Summer 2027",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "As a Electrical Engineering Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to support the Space Systems Division in bringing new reaction wheel and star tracker products to market as well as supporting implementation of new electronics design software. The Electrical Engineering team is responsible for the development, test and maintenance of all the flight electronics in our reaction wheel and star tracker products.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
+          }
+        ],
+        "Engineering": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
+          }
+        ],
+        "Mathematics": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
+          }
+        ],
+        "Physics": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
+          }
+        ]
+      },
+      "disciplines": [
+        "Electrical Engineering",
+        "Engineering",
+        "Physics",
+        "Mathematics"
+      ],
+      "duration": null,
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003",
+      "location": "Toronto, ON",
+      "location_filters": {
+        "city:toronto:ON": {
+          "group": "City",
+          "label": "Toronto, Ontario"
+        },
+        "region:ON": {
+          "group": "Province or territory",
+          "label": "Ontario"
+        }
+      },
+      "minimum_semesters": null,
+      "missing_fields": [],
+      "paid_status": "paid",
+      "pay": "$60,008 CAD",
+      "pay_evidence": {
+        "text": "Pay Rate: $60,008 CAD Salary",
+        "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003"
+      },
+      "pending_recheck": null,
+      "posting_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7990043003",
+      "regions": [
+        "ON"
+      ],
+      "requisition_id": "7990043003",
+      "return_to_school": null,
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "rocket-lab",
+      "title": "Electrical Engineering Intern Summer 2027",
+      "undergraduate_required": "No",
+      "work_term": "Summer 2027"
+    },
+    "rocket-lab:7991769003": {
+      "academic_standing": null,
+      "aerospace_evidence_url": "https://rocketlabcorp.com/careers/",
+      "application_deadline": null,
+      "application_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003",
+      "company": "Rocket Lab Corporation",
+      "discipline_evidence": {
+        "Aerospace Engineering": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s program in mechanical or aerospace engineering and have at least one semester of school remaining post internship",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
+          }
+        ],
+        "Mechanical Engineering": [
+          {
+            "kind": "title",
+            "text": "Mechanical Engineering Intern Summer 2027",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "As a Mechanical Engineering Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to support the team responsible for the development, test, and maintenance of all mechanical aspects of our reaction wheel and star tracker products.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
+          },
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s program in mechanical or aerospace engineering and have at least one semester of school remaining post internship",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
+          }
+        ]
+      },
+      "disciplines": [
+        "Mechanical Engineering",
+        "Aerospace Engineering"
+      ],
+      "duration": null,
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003",
+      "location": "Toronto, ON",
+      "location_filters": {
+        "city:toronto:ON": {
+          "group": "City",
+          "label": "Toronto, Ontario"
+        },
+        "region:ON": {
+          "group": "Province or territory",
+          "label": "Ontario"
+        }
+      },
+      "minimum_semesters": null,
+      "missing_fields": [],
+      "paid_status": "paid",
+      "pay": "CAD $60,008",
+      "pay_evidence": {
+        "text": "Pay rate: CAD $60,008",
+        "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003"
+      },
+      "pending_recheck": null,
+      "posting_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7991769003",
+      "regions": [
+        "ON"
+      ],
+      "requisition_id": "7991769003",
+      "return_to_school": null,
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "rocket-lab",
+      "title": "Mechanical Engineering Intern Summer 2027",
+      "undergraduate_required": "Yes",
+      "work_term": "Summer 2027"
+    },
+    "rocket-lab:7993736003": {
+      "academic_standing": null,
+      "aerospace_evidence_url": "https://rocketlabcorp.com/careers/",
+      "application_deadline": null,
+      "application_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003",
+      "company": "Rocket Lab Corporation",
+      "discipline_evidence": {
+        "Business": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
+          }
+        ],
+        "Business Development": [
+          {
+            "kind": "title",
+            "text": "Business Development Intern Spring 2027",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "As a Business Development Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to assist the team in tracking and responding to customer technical questions about our Attitude Determination and Control System (ADCS) products, assisting with proposal preparation, and tracking sales opportunities using Salesforce. The Business Development team is responsible for connecting customers across government and commercial sectors with our industry leading mission solutions spanning launch and space systems.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
+          }
+        ],
+        "Engineering": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
+          }
+        ],
+        "Physics": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
+          }
+        ],
+        "Systems Engineering": [
+          {
+            "kind": "qualifications",
+            "text": "Familiarity with Systems Engineering",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
+          }
+        ]
+      },
+      "disciplines": [
+        "Business Development",
+        "Engineering",
+        "Physics",
+        "Business",
+        "Systems Engineering"
+      ],
+      "duration": null,
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003",
+      "location": "Toronto, ON",
+      "location_filters": {
+        "city:toronto:ON": {
+          "group": "City",
+          "label": "Toronto, Ontario"
+        },
+        "region:ON": {
+          "group": "Province or territory",
+          "label": "Ontario"
+        }
+      },
+      "minimum_semesters": null,
+      "missing_fields": [],
+      "paid_status": "paid",
+      "pay": "$52,000 CAD",
+      "pay_evidence": {
+        "text": "Pay rate: $52,000 CAD Salary",
+        "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003"
+      },
+      "pending_recheck": null,
+      "posting_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993736003",
+      "regions": [
+        "ON"
+      ],
+      "requisition_id": "7993736003",
+      "return_to_school": null,
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "rocket-lab",
+      "title": "Business Development Intern Spring 2027",
+      "undergraduate_required": "No",
+      "work_term": "Spring 2027"
+    },
+    "rocket-lab:7993738003": {
+      "academic_standing": null,
+      "aerospace_evidence_url": "https://rocketlabcorp.com/careers/",
+      "application_deadline": null,
+      "application_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003",
+      "company": "Rocket Lab Corporation",
+      "discipline_evidence": {
+        "Business": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
+          }
+        ],
+        "Business Development": [
+          {
+            "kind": "title",
+            "text": "Business Development Intern Summer 2027",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "As a Business Development Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to assist the team in tracking and responding to customer technical questions about our Attitude Determination and Control System (ADCS) products, assisting with proposal preparation, and tracking sales opportunities using Salesforce. The Business Development team is responsible for connecting customers across government and commercial sectors with our industry leading mission solutions spanning launch and space systems.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
+          }
+        ],
+        "Engineering": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
+          }
+        ],
+        "Physics": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics, or business discipline and have at least one semester of school remaining post internship.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
+          }
+        ],
+        "Systems Engineering": [
+          {
+            "kind": "qualifications",
+            "text": "Familiarity with Systems Engineering",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
+          }
+        ]
+      },
+      "disciplines": [
+        "Business Development",
+        "Engineering",
+        "Physics",
+        "Business",
+        "Systems Engineering"
+      ],
+      "duration": null,
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003",
+      "location": "Toronto, ON",
+      "location_filters": {
+        "city:toronto:ON": {
+          "group": "City",
+          "label": "Toronto, Ontario"
+        },
+        "region:ON": {
+          "group": "Province or territory",
+          "label": "Ontario"
+        }
+      },
+      "minimum_semesters": null,
+      "missing_fields": [],
+      "paid_status": "paid",
+      "pay": "$52,000 CAD",
+      "pay_evidence": {
+        "text": "Pay rate: $52,000 CAD Salary",
+        "url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003"
+      },
+      "pending_recheck": null,
+      "posting_url": "https://job-boards.greenhouse.io/rocketlab/jobs/7993738003",
+      "regions": [
+        "ON"
+      ],
+      "requisition_id": "7993738003",
+      "return_to_school": null,
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "rocket-lab",
+      "title": "Business Development Intern Summer 2027",
+      "undergraduate_required": "No",
+      "work_term": "Summer 2027"
+    },
+    "rocket-lab:8205829003": {
+      "academic_standing": null,
+      "aerospace_evidence_url": "https://rocketlabcorp.com/careers/",
+      "application_deadline": null,
+      "application_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003",
+      "company": "Rocket Lab Corporation",
+      "discipline_evidence": {
+        "Engineering": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
+          }
+        ],
+        "Manufacturing Engineering": [
+          {
+            "kind": "qualifications",
+            "text": "Manufacturing engineering experience",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
+          }
+        ],
+        "Mathematics": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
+          }
+        ],
+        "Physics": [
+          {
+            "kind": "qualifications",
+            "text": "Must be enrolled in a bachelor’s, master's or doctorate degree program in an engineering, physics or math discipline and have at least one semester of school remaining post internship",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
+          }
+        ],
+        "Quality Engineering": [
+          {
+            "kind": "title",
+            "text": "Quality Engineering Intern Spring 2027",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "As a Quality Engineering Intern based at Rocket Lab’s site in Toronto, Canada, you will have the opportunity to support the Space Systems Division in improving non-conformance documentation, configuration management, procurement tracking, and incoming part inspection. Quality Engineering Interns will gain valuable experience in quality management systems as well as dealing with quality control issues specific to the aerospace industry.",
+            "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
+          }
+        ]
+      },
+      "disciplines": [
+        "Quality Engineering",
+        "Engineering",
+        "Physics",
+        "Mathematics",
+        "Manufacturing Engineering"
+      ],
+      "duration": null,
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003",
+      "location": "Toronto, ON",
+      "location_filters": {
+        "city:toronto:ON": {
+          "group": "City",
+          "label": "Toronto, Ontario"
+        },
+        "region:ON": {
+          "group": "Province or territory",
+          "label": "Ontario"
+        }
+      },
+      "minimum_semesters": null,
+      "missing_fields": [],
+      "paid_status": "paid",
+      "pay": "$60,008 — $60,008 USD",
+      "pay_evidence": {
+        "text": "Base Pay Range (Ontario Only) $60,008 — $60,008 USD",
+        "url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003"
+      },
+      "pending_recheck": null,
+      "posting_url": "https://job-boards.greenhouse.io/rocketlab/jobs/8205829003",
+      "regions": [
+        "ON"
+      ],
+      "requisition_id": "8205829003",
+      "return_to_school": null,
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "rocket-lab",
+      "title": "Quality Engineering Intern Spring 2027",
+      "undergraduate_required": "No",
+      "work_term": "Spring 2027"
+    },
+    "wyvern:1078629": {
+      "academic_standing": null,
+      "aerospace_evidence_url": "https://www.wyvern.space/company/join-us",
+      "application_deadline": null,
+      "application_url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern",
+      "company": "Wyvern",
+      "discipline_evidence": {
+        "Data Science": [
+          {
+            "kind": "title",
+            "text": "Data Science Intern",
+            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
+          },
+          {
+            "kind": "qualifications",
+            "text": "You are familiar with data science libraries/packages such as scikit-learn, pandas, and matplotlib OR familiar with GIS fundamentals and interested in upskilling your software development skills.",
+            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "Develop machine learning models using data science fundamentals.",
+            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
+          }
+        ],
+        "Geographic Information Systems (GIS)": [
+          {
+            "kind": "qualifications",
+            "text": "You are familiar with data science libraries/packages such as scikit-learn, pandas, and matplotlib OR familiar with GIS fundamentals and interested in upskilling your software development skills.",
+            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "Gain familiarity with geographic information systems (GIS) and hyperspectral geospatial datasets.",
+            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
+          }
+        ],
+        "Machine Learning": [
+          {
+            "kind": "qualifications",
+            "text": "You are excited about AI and machine learning as it relates to imagery processing and data science.",
+            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
+          },
+          {
+            "kind": "responsibilities",
+            "text": "Develop machine learning models using data science fundamentals.",
+            "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
+          }
+        ]
+      },
+      "disciplines": [
+        "Data Science",
+        "Geographic Information Systems (GIS)",
+        "Machine Learning"
+      ],
+      "duration": null,
+      "extension_possible": null,
+      "first_seen": "2026-11-28",
+      "last_verified": "2026-11-28",
+      "listing_url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern",
+      "location": "Edmonton, AB",
+      "location_filters": {
+        "city:edmonton:AB": {
+          "group": "City",
+          "label": "Edmonton, Alberta"
+        },
+        "region:AB": {
+          "group": "Province or territory",
+          "label": "Alberta"
+        }
+      },
+      "minimum_semesters": null,
+      "missing_fields": [],
+      "paid_status": "paid",
+      "pay": "$22-26 CAD/hour",
+      "pay_evidence": {
+        "text": "Compensation will be around $22-26 CAD/hour depending on qualifications.",
+        "url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern"
+      },
+      "pending_recheck": null,
+      "posting_url": "https://wyvern.rippling-ats.com/job/1078629/data-science-intern",
+      "regions": [
+        "AB"
+      ],
+      "requisition_id": "1078629",
+      "return_to_school": null,
+      "review_reason": null,
+      "security_clearance": null,
+      "source_id": "wyvern",
+      "title": "Data Science Intern",
+      "undergraduate_required": "Yes",
+      "work_term": "Winter 2027"
+    }
+  },
+  "presentation": {
+    "columns": [
+      {
+        "field": "title",
+        "label": "Position"
+      },
+      {
+        "field": "company",
+        "label": "Hiring company"
+      },
+      {
+        "field": "location",
+        "label": "Location"
+      },
+      {
+        "field": "work_term",
+        "label": "Work term"
+      },
+      {
+        "field": "duration",
+        "label": "Duration"
+      },
+      {
+        "field": "extension_possible",
+        "label": "Extension possible"
+      },
+      {
+        "field": "security_clearance",
+        "label": "Security clearance"
+      },
+      {
+        "field": "pay",
+        "label": "Pay"
+      },
+      {
+        "field": "disciplines",
+        "label": "Discipline(s)"
+      },
+      {
+        "field": "undergraduate_required",
+        "label": "Undergraduate required?"
+      },
+      {
+        "field": "return_to_school",
+        "label": "Must return to school afterward?"
+      },
+      {
+        "field": "minimum_semesters",
+        "label": "Minimum semesters completed"
+      }
+    ],
+    "discipline_badges": {
+      "Aerospace Engineering": {
+        "background": "#efe5e7",
+        "border": "#ccaeb5",
+        "image": "internships/badges/aerospace-engineering-2a8f3fbd.png",
+        "text": "#332840"
+      },
+      "Business": {
+        "background": "#fde4e5",
+        "border": "#f9aaaf",
+        "image": "internships/badges/business-11d40417.png",
+        "text": "#5a253b"
+      },
+      "Business Development": {
+        "background": "#eff1f2",
+        "border": "#cfd3d7",
+        "image": "internships/badges/business-development-cc82902e.png",
+        "text": "#35485e"
+      },
+      "Computer Science": {
+        "background": "#eff1f2",
+        "border": "#cfd3d7",
+        "image": "internships/badges/computer-science-13a5670c.png",
+        "text": "#35485e"
+      },
+      "Data Science": {
+        "background": "#eff1f2",
+        "border": "#cfd3d7",
+        "image": "internships/badges/data-science-aa90a6f2.png",
+        "text": "#35485e"
+      },
+      "Electrical Engineering": {
+        "background": "#efe5e7",
+        "border": "#ccaeb5",
+        "image": "internships/badges/electrical-engineering-d4636d6b.png",
+        "text": "#332840"
+      },
+      "Engineering": {
+        "background": "#efe5e7",
+        "border": "#ccaeb5",
+        "image": "internships/badges/engineering-8c85b663.png",
+        "text": "#332840"
+      },
+      "Geographic Information Systems (GIS)": {
+        "background": "#eaedf0",
+        "border": "#bfc7d1",
+        "image": "internships/badges/geographic-information-systems-gis-d3a5536a.png",
+        "text": "#283e58"
+      },
+      "Machine Learning": {
+        "background": "#eff1f2",
+        "border": "#cfd3d7",
+        "image": "internships/badges/machine-learning-dcaa8e5e.png",
+        "text": "#35485e"
+      },
+      "Manufacturing Engineering": {
+        "background": "#fde4e5",
+        "border": "#f9aaaf",
+        "image": "internships/badges/manufacturing-engineering-c5f41b07.png",
+        "text": "#5a253b"
+      },
+      "Mathematics": {
+        "background": "#eff1f2",
+        "border": "#cfd3d7",
+        "image": "internships/badges/mathematics-c90e097e.png",
+        "text": "#35485e"
+      },
+      "Mechanical Engineering": {
+        "background": "#eff1f2",
+        "border": "#cfd3d7",
+        "image": "internships/badges/mechanical-engineering-cf160160.png",
+        "text": "#35485e"
+      },
+      "Physics": {
+        "background": "#f0e6e9",
+        "border": "#d1b2bc",
+        "image": "internships/badges/physics-742b2745.png",
+        "text": "#372c46"
+      },
+      "Quality Engineering": {
+        "background": "#efe5e7",
+        "border": "#ccaeb5",
+        "image": "internships/badges/quality-engineering-c566c867.png",
+        "text": "#332840"
+      },
+      "Software Engineering": {
+        "background": "#eaedf0",
+        "border": "#bfc7d1",
+        "image": "internships/badges/software-engineering-0c7d337a.png",
+        "text": "#283e58"
+      },
+      "Systems Engineering": {
+        "background": "#fde4e5",
+        "border": "#f9aaaf",
+        "image": "internships/badges/systems-engineering-fd9a57d7.png",
+        "text": "#5a253b"
+      }
+    },
+    "listing_order": [
+      "rocket-lab:7993736003",
+      "rocket-lab:7993738003",
+      "wyvern:1078629",
+      "rocket-lab:7990043003",
+      "rocket-lab:7991769003",
+      "rocket-lab:8205829003",
+      "kepler:5514238a-8301-49f1-8116-26d38ea0900c"
+    ]
+  },
+  "sources": {
+    "aem": {
+      "counts": {
+        "closed": 0,
+        "discovered": 0,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 0,
+        "not_internship": 0,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 0
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "air-north": {
+      "counts": {
+        "closed": 0,
+        "discovered": 10,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 0,
+        "not_internship": 10,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 0
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "canada-rocket-company": {
+      "counts": {
+        "closed": 0,
+        "discovered": 11,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 0,
+        "not_internship": 11,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 0
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "jssi": {
+      "counts": {
+        "closed": 0,
+        "discovered": 20,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 0,
+        "not_internship": 20,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 0
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "kepler": {
+      "counts": {
+        "closed": 0,
+        "discovered": 14,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 0,
+        "not_internship": 13,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 1
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "maritime-launch": {
+      "counts": {
+        "closed": 0,
+        "discovered": 7,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 0,
+        "not_internship": 7,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 0
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "nordspace": {
+      "counts": {
+        "closed": 0,
+        "discovered": 22,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 2,
+        "not_internship": 20,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 0
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "rocket-lab": {
+      "counts": {
+        "closed": 0,
+        "discovered": 556,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 50,
+        "missing_required_fields": 0,
+        "not_internship": 501,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 5
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "telesat": {
+      "counts": {
+        "closed": 0,
+        "discovered": 50,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 0,
+        "not_internship": 50,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 0
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    },
+    "wyvern": {
+      "counts": {
+        "closed": 0,
+        "discovered": 2,
+        "failed_checks": 0,
+        "geography_review": 0,
+        "location_excluded": 0,
+        "missing_required_fields": 0,
+        "not_internship": 1,
+        "pay_unknown": 0,
+        "sector_excluded": 0,
+        "unpaid": 0,
+        "verified_open": 1
+      },
+      "issues": [],
+      "last_successful_check": "2026-11-28",
+      "scan_complete": true
+    }
+  },
+  "summary": {
+    "compensation_not_disclosed": [],
+    "counts": {
+      "closed": 0,
+      "discovered": 692,
+      "failed_checks": 0,
+      "geography_review": 0,
+      "location_excluded": 50,
+      "missing_required_fields": 2,
+      "not_internship": 633,
+      "pay_unknown": 0,
+      "sector_excluded": 0,
+      "unpaid": 0,
+      "verified_open": 7
+    },
+    "employers_checked": [
+      "aem",
+      "air-north",
+      "canada-rocket-company",
+      "jssi",
+      "kepler",
+      "maritime-launch",
+      "nordspace",
+      "rocket-lab",
+      "telesat",
+      "wyvern"
+    ],
+    "employers_with_no_qualifying_openings": [
+      "aem",
+      "air-north",
+      "canada-rocket-company",
+      "jssi",
+      "maritime-launch",
+      "nordspace",
+      "telesat"
+    ],
+    "published_by_region": {
+      "AB": 1,
+      "ON": 6
+    },
+    "sources_failed": [],
+    "sources_not_checked": [
+      "bombardier",
+      "mda",
+      "cae",
+      "pratt-whitney-canada",
+      "airbus-canada",
+      "cascade",
+      "kf",
+      "de-havilland",
+      "calian-space",
+      "perimeter",
+      "standardaero",
+      "boeing",
+      "cmc",
+      "imp-aerospace",
+      "pal",
+      "apex",
+      "mds-coating",
+      "canadian-north",
+      "avmax"
+    ],
+    "withheld_required_fields": {
+      "by_field": {
+        "work_term": 2
+      },
+      "total": 2
+    }
+  }
+}
