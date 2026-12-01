@@ -10,16 +10,19 @@ from tempfile import NamedTemporaryFile
 
 import fcntl
 
+from .bamboohr import BambooHR
 from .collage import Collage
 from .disciplines import migrate_discipline_evidence
 from .eligibility import (
-    CLOSED, REQUIRED_FIELDS, assess, canadian_location, fold, is_placement,
+    CLOSED, PROVINCES, REQUIRED_FIELDS, assess, canadian_location, fold, is_placement,
     meaningful_title, missing_required_fields, parse_deadline,
 )
 from .greenhouse import Greenhouse
 from .http import CheckError
+from .jazzhr import JazzHR
 from .lever import Lever
 from .maritime_launch import MaritimeLaunch
+from .oracle import OracleCandidateExperience
 from .publication import prepare_publication, prune_badges
 from .readme import marker_bounds, render_readme, setup_section
 from .rippling import Rippling, RipplingHosted
@@ -31,6 +34,9 @@ COLLECTORS = {
     "rippling": Rippling,
     "rippling_hosted": RipplingHosted,
     "maritime_launch": MaritimeLaunch,
+    "bamboohr": BambooHR,
+    "jazzhr": JazzHR,
+    "oracle_candidate_experience": OracleCandidateExperience,
 }
 DATA_DIR = "internship_data"
 COUNTS = ("discovered", "not_internship", "location_excluded", "sector_excluded", "unpaid",
@@ -198,23 +204,18 @@ def refresh_source(source, collector, state, review, today):
     stats = dict.fromkeys(COUNTS, 0)
     discovered = set()
     internship_ids = set()
-    foreign = set()
     try:
         for vacancy in collector.discover():
             discovered.add(vacancy.requisition_id)
             if is_placement(vacancy.title, vacancy.commitment, vacancy.description):
                 internship_ids.add(vacancy.requisition_id)
-                location = canadian_location(vacancy.locations, None, None, vacancy.description.splitlines())
-                if location.outside_canada:
-                    foreign.add(vacancy.requisition_id)
-                else:
-                    identifiers.add(vacancy.requisition_id)
+                # Location restrictions and Canadian remote eligibility can appear only in the full posting.
+                identifiers.add(vacancy.requisition_id)
     except CheckError as exc:
         issues.append(str(exc))
     scan_complete = not issues
     stats["discovered"] = len(discovered)
     stats["not_internship"] = len(discovered - internship_ids - identifiers)
-    stats["location_excluded"] = len(foreign - identifiers)
     for identifier in sorted(identifiers):
         key = f"{source_id}:{identifier}"
         old = previous.get(key)
@@ -269,6 +270,16 @@ def refresh_source(source, collector, state, review, today):
 
 def summarize(state, sources, review):
     checked = sorted(key for key, source in state["sources"].items() if not source["issues"])
+    failures = sorted(key for key, item in state["sources"].items() if item["issues"] and sources[key].get("enabled"))
+    coverage = {region: {"enabled": [], "checked": [], "failed": []} for region in sorted(PROVINCES)}
+    for key, source in sorted(sources.items()):
+        if source.get("enabled"):
+            for region in source.get("coverage_regions", []):
+                coverage[region]["enabled"].append(key)
+                if key in checked:
+                    coverage[region]["checked"].append(key)
+                elif key in failures:
+                    coverage[region]["failed"].append(key)
     counts = Counter()
     for item in state["sources"].values():
         counts.update(item.get("counts", {}))
@@ -288,8 +299,8 @@ def summarize(state, sources, review):
             missing_counts.update(missing)
     return {
         "employers_checked": checked,
-        "sources_failed": sorted(key for key, item in state["sources"].items()
-                                 if item["issues"] and sources[key].get("enabled")),
+        "sources_failed": failures,
+        "source_coverage_by_region": coverage,
         "sources_not_checked": [key for key, item in sources.items() if not item.get("enabled")],
         "employers_with_no_qualifying_openings": [
             key for key in checked if not state["sources"][key]["counts"]["verified_open"]
@@ -310,6 +321,10 @@ def source_registry(data_dir):
         raise ValueError("Duplicate source IDs in internship_data/sources.json")
     if not any(source["enabled"] for source in sources.values()):
         raise ValueError("No employer sources enabled in internship_data/sources.json")
+    for entry in entries:
+        regions = entry.get("coverage_regions", [])
+        if len(regions) != len(set(regions)) or set(regions) - PROVINCES.keys():
+            raise ValueError(f"Invalid coverage_regions for {entry['id']}")
     return sources
 
 

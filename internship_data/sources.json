@@ -6,7 +6,10 @@
     "enabled": true,
     "collector": "lever",
     "board": "https://jobs.lever.co/kepler",
-    "aerospace_evidence_url": "https://kepler.space/about/"
+    "aerospace_evidence_url": "https://kepler.space/about/",
+    "coverage_regions": [
+      "ON"
+    ]
   },
   {
     "id": "telesat",
@@ -135,6 +138,51 @@
     ]
   },
   {
+    "id": "rise-air",
+    "name": "Rise Air",
+    "careers_url": "https://riseair.ca/about-and-support/careers/",
+    "enabled": true,
+    "collector": "rippling_hosted",
+    "board": "https://ats.rippling.com/riseair/jobs",
+    "aerospace_evidence_url": "https://riseair.ca/about-and-support/careers/",
+    "coverage_regions": [
+      "SK"
+    ],
+    "discovered_via": [
+      "https://sasktrade.com/wp-content/uploads/2025/05/Aerospace-Directory.pdf"
+    ]
+  },
+  {
+    "id": "air-tindi",
+    "name": "Air Tindi",
+    "careers_url": "https://airtindi.com/careers/",
+    "enabled": true,
+    "collector": "bamboohr",
+    "board": "https://airtindi.bamboohr.com/careers",
+    "aerospace_evidence_url": "https://airtindi.com/story/",
+    "coverage_regions": [
+      "NT"
+    ],
+    "discovered_via": [
+      "https://natacanada.org/operator-members/"
+    ]
+  },
+  {
+    "id": "ghgsat",
+    "name": "GHGSat",
+    "careers_url": "https://www.ghgsat.com/careers/",
+    "enabled": true,
+    "collector": "bamboohr",
+    "board": "https://ghgsat.bamboohr.com/careers",
+    "aerospace_evidence_url": "https://www.ghgsat.com/ghgsat-team/",
+    "coverage_regions": [
+      "QC"
+    ],
+    "discovered_via": [
+      "https://aeromontreal.ca/en/membres/"
+    ]
+  },
+  {
     "id": "bombardier",
     "name": "Bombardier",
     "careers_url": "https://jobs.bombardier.com/go/Internships-%26-New-Graduate-Programs/9387201/",
@@ -248,7 +296,7 @@
   {
     "id": "standardaero",
     "name": "StandardAero",
-    "careers_url": "https://careers.standardaero.com/",
+    "careers_url": "https://standardaero.com/careers/",
     "coverage_regions": [
       "MB",
       "PE"
@@ -258,8 +306,10 @@
       "https://mbaerospace.ca/about-us/our-members/",
       "https://ac-ada.ca/members/"
     ],
-    "enabled": false,
-    "reason": "Official Oracle candidate portal identified. Complete collection and application verification remain unverified."
+    "enabled": true,
+    "collector": "oracle_candidate_experience",
+    "board": "https://cva.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3",
+    "aerospace_evidence_url": "https://standardaero.com/"
   },
   {
     "id": "boeing",
@@ -335,8 +385,13 @@
       "https://aiac.ca/membership/member-directory/",
       "https://ac-ada.ca/members/"
     ],
-    "enabled": false,
-    "reason": "Recruiting pages were found. The employer-owned link and reliable aerospace division attribution remain unverified."
+    "enabled": true,
+    "collector": "jazzhr",
+    "board": "https://apexindustries.applytojob.com/apply/",
+    "aerospace_divisions": {
+      "Aerospace Component Manufacturing Group": "https://www.apexindustries.com/aerospace/",
+      "ACM": "https://www.apexindustries.com/aerospace/"
+    }
   },
   {
     "id": "mds-coating",
@@ -363,7 +418,7 @@
       "https://natacanada.org/operator-members/"
     ],
     "enabled": false,
-    "reason": "The careers page returned HTTP 403 to the local client. Complete collection and applications remain unverified."
+    "reason": "Employer careers access returned HTTP 403 to the tracker. The employer links to a Canadian UKG board whose crawler rules disallow collection."
   },
   {
     "id": "avmax",
@@ -379,5 +434,59 @@
     ],
     "enabled": false,
     "reason": "The Canada ApplicantPro board returned an empty shell and a sampled requisition explicitly reported closure. Complete discovery and an open application remain unverified."
+  },
+  {
+    "id": "air-nunavut",
+    "name": "Air Nunavut / Smooth Air",
+    "careers_url": "https://smoothaircharter.com/careers/",
+    "coverage_regions": [
+      "NU"
+    ],
+    "enabled": false,
+    "reason": "The careers page returned HTTP 500. Its employer-published page content lists a future-opportunities résumé pool and minimum qualifications, with no current requisition inventory."
+  },
+  {
+    "id": "calm-air",
+    "name": "Calm Air",
+    "careers_url": "https://www.calmair.com/careers/careers",
+    "coverage_regions": [
+      "MB",
+      "NU"
+    ],
+    "enabled": false,
+    "reason": "The linked Dayforce board loads, but the public vacancy search returned HTTP 403 to the tracker."
+  },
+  {
+    "id": "keewatin-air",
+    "name": "Keewatin Air",
+    "careers_url": "https://www.keewatinair.ca/iu/keewatin-careers",
+    "coverage_regions": [
+      "MB",
+      "NT",
+      "NU"
+    ],
+    "enabled": false,
+    "reason": "The linked Dayforce board loads, but the public vacancy search returned HTTP 403 to the tracker."
+  },
+  {
+    "id": "kenn-borek-air",
+    "name": "Kenn Borek Air",
+    "careers_url": "https://borekair.com/careers/",
+    "coverage_regions": [
+      "AB",
+      "NU"
+    ],
+    "enabled": false,
+    "reason": "The employer-linked SmartRecruiters careers host redirects robots.txt to an HTML landing page. The API host disallows the posting endpoint, so complete automated collection is unverified."
+  },
+  {
+    "id": "nasittuq",
+    "name": "Nasittuq Corporation",
+    "careers_url": "https://www.nasittuq.com/careers/",
+    "coverage_regions": [
+      "NU"
+    ],
+    "enabled": false,
+    "reason": "The linked ADP board lists Nunavut jobs, but its robots endpoint redirects to a sign-in page. Complete automated collection and aerospace division attribution remain unverified."
   }
 ]

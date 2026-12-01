@@ -39,10 +39,10 @@ CLOSED = re.compile(
     r"(?:n.est|ne sont) plus (?:disponible|acceptee?|ouvert|actif|active)e?s?)\b"
 )
 PROVINCES = {
-    "AB": "alberta|alb", "BC": "british columbia|colombie britannique|c b", "MB": "manitoba|man",
-    "NB": "new brunswick|nouveau brunswick|n b", "NL": "newfoundland(?: and labrador)?|terre neuve(?: et labrador)?|t n l",
-    "NT": "northwest territories|territoires du nord ouest|nwt|t n o", "NS": "nova scotia|nouvelle ecosse|n s|n e",
-    "NU": "nunavut", "ON": "ontario|ont", "PE": "prince edward island|ile du prince edouard|pei|p e i|i p e",
+    "AB": "alberta|alb", "BC": "british columbia|colombie britannique|c b|cb", "MB": "manitoba|man",
+    "NB": "new brunswick|nouveau brunswick|n b", "NL": "newfoundland(?: and labrador)?|terre neuve(?: et labrador)?|t n l|tnl",
+    "NT": "northwest territories|territoires du nord ouest|nwt|t n o|tno", "NS": "nova scotia|nouvelle ecosse|n s|n e",
+    "NU": "nunavut", "ON": "ontario|ont", "PE": "prince edward island|ile du prince edouard|pei|p e i|i p e|ipe",
     "QC": "quebec|pq|que", "SK": "saskatchewan|sask", "YT": "yukon(?: territory)?|territoire du yukon|y t",
 }
 REGION_CODES = {
@@ -70,11 +70,26 @@ US_STATES = frozenset(
     "ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy".split()
 )
 REMOTE_CANADA = re.compile(
-    r"\b(?:remote (?:work )?(?:from|within|in|anywhere in)|teletravail (?:depuis|au|partout au)|a distance (?:depuis|au)) canada\b|"
-    r"\b(?:based|reside|located|live) in canada\b.*" + REMOTE +
-    r"|" + REMOTE + r".*(?:\b(?:open to|available to|candidates in)\b.*\bcanada\b|\bcanada[- ]based\b|\bacross canada\b)"
+    r"\b(?:remote (?:work )?(?:from|within|in|anywhere in)|teletravail (?:depuis|au|partout au)|"
+    r"a distance (?:depuis|au|partout au)|(?:work|performed) remotely (?:from|within|in)) canada\b|"
+    r"\b(?:based|reside|located|live) in canada\b[^.;]*" + REMOTE +
+    r"|" + REMOTE + r"[^.;]*(?:\b(?:open to|available to|candidates in)\b[^.;]*\bcanada\b|"
+    r"\bcanada[- ]based\b|\bacross canada\b)"
 )
-LOCATION_SEPARATOR = re.compile(r"[;|\n]+|\s*/\s*|\s+(?:or|ou)\s+|\s+[–—]\s+(?=[^,]+,)", re.I)
+REMOTE_DENIED = re.compile(
+    r"\b(?:not|no|cannot|can't|unable|unavailable|impossible|interdit)\b[^.;]{0,40}" + REMOTE +
+    r"|\bcanada\b[^.;]{0,20}\b(?:excluded|ineligible|not eligible|exclu[e]?)\b"
+)
+REMOTE_LOCATION = re.compile(
+    rf"^{REMOTE}(?:\s+only)?[\s,:(–—-]+(?P<scope>.+?)\s*\)?$|"
+    rf"^(?P<before>.+?)[\s,:(–—-]+{REMOTE}\)?$"
+)
+REMOTE_COUNTRIES = re.compile(r"\s*(?:[,/&]|\b(?:and|et|or|ou)\b)\s*")
+LOCATION_SEPARATOR = re.compile(
+    rf"(?:[;|\n]+|\s*/\s*|\s+(?:or|ou)\s+)(?![^()]*\))|"
+    rf"\s+(?:and|et|[–—])\s+(?=[^,;]+,\s*(?:{REGION_PATTERN})\b)", re.I
+)
+COMMA_LOCATIONS = re.compile(rf",\s*(?=[^,;]+,\s*(?:{REGION_PATTERN})\b)", re.I)
 PROVINCIAL_ADDRESS = re.compile(
     rf"^(?:(?:{CANADA})[, -]+)?(?P<city>[^,]+?)[, ]+"
     rf"(?P<region>{REGION_PATTERN})(?:\s*,?\s*(?:{CANADA}|ca))?"
@@ -93,7 +108,11 @@ SEASONS = {
     "winter": "Winter", "hiver": "Winter", "spring": "Spring", "printemps": "Spring",
     "summer": "Summer", "ete": "Summer", "fall": "Fall", "autumn": "Fall", "automne": "Fall",
 }
-SEASON = r"\b(" + "|".join(SEASONS) + r")(?:\s*(?:/|[-&]|and|et)\s*(" + "|".join(SEASONS) + r"))?\b(?:[,\s]+(20\d{2}))?"
+SEASON = r"\b(" + "|".join(SEASONS) + r")(?:\s*(?:/|[-&]|and(?:/or)?|or|et|ou)\s*(" + "|".join(SEASONS) + r"))?\b(?:[,\s]+(20\d{2}))?"
+STUDENT_TERM = re.compile(
+    r"^(?:we(?: are|'re) )?(?:seeking|hiring|recruiting|looking for|this (?:role |position )?is)\b"
+    r"[^.;!?]{0,70}\b(?:winter|spring|summer|fall) student\b"
+)
 START_MONTH = re.compile(rf"\b({MONTH_NAME})\.?\s+(?:\d{{1,2}}(?:st|nd|rd|th)?,?\s+)?(20\d{{2}})\b")
 START_MONTH_NO_YEAR = re.compile(rf"\b({MONTH_NAME})\b(?:\s+\d{{1,2}}(?:st|nd|rd|th)?)?(?=\s*[.,;)]|\s*$)")
 START_ISO = re.compile(r"\b(20\d{2}-\d{2}-\d{2})\b")
@@ -221,29 +240,58 @@ def foreign_location(label):
     return bool(state and state[1] in US_STATES and city.strip() not in CANADIAN_CITIES)
 
 
+def region_code(name):
+    return REGION_CODES.get(name) or next(
+        (code for code, aliases in PROVINCES.items() if re.fullmatch(aliases, name)), None
+    )
+
+
 def canadian_location(locations, country, workplace, lines):
     cities = {}
     city_keys = set()
     remote_scope = False
     province_only = set()
-    has_remote = workplace == "remote"
+    remote_posting = fold(workplace or "") == "remote"
+    has_remote = remote_posting
+    canadian_country = fold(country or "") in {"ca", "can", "canada"}
     # Use an advertised location or a location-labelled line, never a footer address.
     locations = [*locations, *(
         line.split(":", 1)[1].strip() for line in lines
         if re.match(r"^(?:work location|job location|location|lieu de travail|emplacement)\s*:", fold(line))
     )]
+    options = []
     for location in locations:
-        for option in LOCATION_SEPARATOR.split(location):
-            label = re.sub(r"\((?:remote|hybrid|on.?site|teletravail|hybride)\)", "", option, flags=re.I).strip()
-            label = re.sub(r"\(([^()]*)\)$", r", \1", label) if "(" in label else label
-            label = re.sub(r"\s*,\s*(?:province of|province (?:de|du))\s+", ", ", label, flags=re.I)
-            normalized = fold(label).replace(".", "")
-            normalized = re.sub(r"(?<=[a-z])-(?=[a-z])", " ", normalized)
-            remote = bool(re.search(REMOTE, fold(option)))
-            has_remote |= remote
-            if remote and (re.search(rf"\b{CANADA}\b", normalized) or REMOTE_CANADA.search(normalized)):
+        for option in (part for group in LOCATION_SEPARATOR.split(location) for part in COMMA_LOCATIONS.split(group)):
+            if not option.strip():
+                continue
+            options.append(option.strip())
+            remote_label = fold(option.strip()).replace(".", "")
+            has_remote |= bool(re.search(REMOTE, remote_label))
+            if remote := REMOTE_LOCATION.fullmatch(remote_label):
+                scope = (remote["scope"] or remote["before"]).strip(" ,").removesuffix(" only")
+                scope = re.sub(r"(?<=[a-z])-(?=[a-z])", " ", scope)
+                remote_countries = REMOTE_COUNTRIES.split(scope)
+                if any(re.fullmatch(CANADA, place) for place in remote_countries) and all(
+                    re.fullmatch(rf"{CANADA}|us|usa|united states|etats unis|uk|united kingdom", place)
+                    for place in remote_countries
+                ):
+                    remote_scope = True
+                    continue
+                if code := region_code(scope):
+                    cities[f"Remote – {code}"] = code
+                    continue
+            if REMOTE_CANADA.search(remote_label) and not REMOTE_DENIED.search(remote_label):
                 remote_scope = True
                 continue
+            label = re.sub(r"\((?:remote|hybrid|on.?site|teletravail|hybride)\)", "", option, flags=re.I).strip()
+            label = re.sub(rf"\s*\(([^()]*)\)(?=\s*(?:,\s*{CANADA})?$)", r", \1", label, flags=re.I)
+            label = re.sub(rf"\s+[–—]\s+(?=(?:{REGION_PATTERN})\b)", ", ", label, flags=re.I)
+            label = re.sub(r"\s*,\s*(?:province of|province (?:de|du))\s+", ", ", label, flags=re.I)
+            # Preserve offsets when extracting unpunctuated city/region pairs such as "St. John's NL".
+            normalized = re.sub(r"\.(?=\s|$)", " ", fold(label))
+            normalized = normalized.replace(".", "")
+            normalized = re.sub(r"(?<=[a-z])-(?=[a-z])", " ", normalized)
+            normalized = compact(normalized)
             scope = normalized.split(",")[-1].strip()
             if re.search(FOREIGN_SCOPE, scope):
                 continue
@@ -251,12 +299,7 @@ def canadian_location(locations, country, workplace, lines):
             province_label = None
             if address:
                 province = address["region"]
-                code = REGION_CODES.get(province) or next(
-                    code for code, aliases in PROVINCES.items() if re.fullmatch(aliases, province)
-                )
-                if remote and workplace == "remote":
-                    remote_scope = True
-                    continue
+                code = region_code(province)
                 parts = [piece.strip() for piece in label.split(",")]
                 if re.fullmatch(CANADA, fold(parts[0])):
                     parts.pop(0)
@@ -265,26 +308,28 @@ def canadian_location(locations, country, workplace, lines):
                     if not re.fullmatch(REGION_PATTERN, fold(province_label).replace(".", "").replace("-", " ")):
                         province_label = None
                 else:
-                    city = label[:address.end("city")].strip(" ,")
+                    city = re.sub(rf"\s+(?:{REGION_PATTERN})(?:\s+(?:{CANADA}|ca))?(?:\s+[a-z]\d[a-z] ?\d[a-z]\d)?$",
+                                  "", label, flags=re.I).strip(" ,")
+                    if city == label:
+                        city = label[:address.end("city")].strip(" ,")
             else:
-                name = re.sub(rf"(?:^|[, -]+){CANADA}$", "", normalized).strip()
-                name = re.sub(rf"^{CANADA}\s*[,–-]\s*", "", name).strip()
+                name = re.sub(rf"(?:^|[, –—-]+){CANADA}$", "", normalized).strip()
+                name = re.sub(rf"^{CANADA}\s*[,–—-]\s*", "", name).strip()
                 has_country = name != normalized
                 if re.fullmatch(CANADA, normalized):
-                    cities.setdefault("Canada", None)
+                    if remote_posting:
+                        remote_scope = True
+                    else:
+                        cities.setdefault("Canada", None)
                     continue
-                code = CANADIAN_CITIES.get(name) if has_country or (country == "CA" and len(locations) == 1) else None
-                if code or (has_country and name and not remote):
-                    city = re.split(rf"[, -]+{CANADA}$", label, flags=re.I)[0]
-                    city = re.sub(rf"^{CANADA}\s*[,–-]\s*", "", city, flags=re.I)
-                elif re.fullmatch(REGION_PATTERN, normalized) and (len(normalized) > 2 or country == "CA"):
-                    province_only.add(next(
-                        code for code, aliases in PROVINCES.items()
-                        if normalized == code.lower() or re.fullmatch(aliases, normalized)
-                    ))
+                if (province := region_code(name)) and (len(name) > 2 or has_country or canadian_country):
+                    province_only.add(province)
                     continue
-                else:
+                code = CANADIAN_CITIES.get(name) if has_country or (canadian_country and len(locations) == 1) else None
+                if not (code or (has_country and name and not re.search(REMOTE, remote_label))):
                     continue
+                city = re.split(rf"[, –—-]+{CANADA}$", label, flags=re.I)[0]
+                city = re.sub(rf"^{CANADA}\s*[,–—-]\s*", "", city, flags=re.I)
             place_key = (fold(city), code)
             if city and place_key not in city_keys:
                 city_keys.add(place_key)
@@ -295,7 +340,7 @@ def canadian_location(locations, country, workplace, lines):
             r"\b(?:must (?:be (?:based|located)|live|reside) in canada|doivent (?:resider|etre bases) au canada)\b",
             normalized,
         )
-        if not re.search(r"\b(?:not|no|cannot|can.t|unable|unavailable|impossible|interdit)\b", normalized) and (
+        if not REMOTE_DENIED.search(normalized) and (
             REMOTE_CANADA.search(normalized) or based_in_canada
         ):
             remote_scope = True
@@ -307,7 +352,6 @@ def canadian_location(locations, country, workplace, lines):
         cities.pop("Canada", None)
     if cities:
         return Geography(tuple(cities), tuple(dict.fromkeys(code or "Canada – province unspecified" for code in cities.values())))
-    options = [option.strip() for location in locations for option in LOCATION_SEPARATOR.split(location) if option.strip()]
     if options and all(foreign_location(option) for option in options):
         return Geography(outside_canada=True)
     if has_remote:
@@ -342,6 +386,7 @@ def parse_deadline(lines):
 
 def work_term(title, lines):
     texts = [fold(title), *(fold(line) for line in lines)]
+    title_year = re.search(r"\((20\d{2})\)\s*$", texts[0])
     season_only = None
     start_term = None
     for index, text in enumerate(texts):
@@ -362,7 +407,7 @@ def work_term(title, lines):
             or (not text[:season.start()].strip() and season[1] in {"winter", "summer", "hiver", "ete"})
         )
         if season and (
-            title_season or explicit_start
+            title_season or explicit_start or STUDENT_TERM.search(text)
             or re.search(r"\b(?:internship|work term|stage|co[ -]?op|student placement)\b",
                          text[max(0, season.start() - 24):season.end() + 24])
             and re.search(r"\b(?:this|for the|scheduled for|in the|during|pour|durant|stage d')\b", text)
@@ -388,7 +433,7 @@ def work_term(title, lines):
         number, year = start_term
         season_only = season_only or ("Winter", "Summer", "Fall")[(number - 1) // 4]
         return f"{season_only} {year}" if year else season_only
-    return season_only
+    return f"{season_only} {title_year[1]}" if season_only and title_year else season_only
 
 
 def compensation(lines, salary_range):
@@ -577,7 +622,7 @@ def assess(role, source, geography=None, *, placement_confirmed=False):
                 break
     disciplines = discipline_evidence(role.title, lines, role.qualification_lines, role.posting_url)
     extension = any(EXTENSION.search(fold(line)) and not re.search(OPTIONAL, fold(line)) for line in lines)
-    company = next((name for name in (division, role.company, source.get("name")) if meaningful_company(name)), None)
+    company = next((name for name in (role.company, division, source.get("name")) if meaningful_company(name)), None)
     return {
         "company": company,
         "disciplines": list(disciplines),

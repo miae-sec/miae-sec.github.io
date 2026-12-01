@@ -77,6 +77,11 @@ def listings_text(state, sources, badges):
         escape(f"{sources[key].get('name') or key} ({', '.join(details['issues'])})")
         for key, details in state["sources"].items() if details["issues"]
     ]
+    coverage = summary["source_coverage_by_region"]
+    regional_checks = " · ".join(f"{region} {len(result['checked'])}/{len(result['enabled'])}"
+                                for region, result in coverage.items())
+    gaps = ", ".join(region for region, result in coverage.items() if not result["enabled"])
+    unchecked = ", ".join(region for region, result in coverage.items() if result["enabled"] and not result["checked"])
     pending = sum(bool(row.get("pending_recheck")) for row in rows)
     lines = [
         "Includes internships with confirmed pay or undisclosed compensation. Explicitly unpaid roles are excluded.",
@@ -86,6 +91,10 @@ def listings_text(state, sources, badges):
         "**Sources with checks pending** " + (" · ".join(failures) if failures else "None"),
         "",
         f"**Employer checks** {len(summary['employers_checked'])} completed · {len(summary['sources_failed'])} failed or incomplete · {len(summary['sources_not_checked'])} disabled",
+        "",
+        f"**Regional source coverage (completed/enabled)** {regional_checks}",
+        "",
+        f"**Regions without an enabled source** {gaps or 'None'} · **Regions with enabled sources but no completed check** {unchecked or 'None'}",
         "",
         "**Checked employers with no qualifying openings** " + (no_openings or "None"),
         "",

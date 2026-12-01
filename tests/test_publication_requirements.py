@@ -111,6 +111,9 @@ def test_full_program_list_with_shared_engineering_suffix_is_retained(role):
     ("Pursuing a Physics or Mathematics degree, familiarity with Statistics.", ["Physics", "Mathematics"]),
     ("Degree in Computer Science, knowledge of Finance and Accounting.", ["Computer Science"]),
     ("B.Sc. in Computer Science, Geography or Geomatics.", ["Computer Science", "Geography", "Geomatics"]),
+    ("We are seeking motivated Mechanical Engineering students for winter and summer term positions.",
+     ["Mechanical Engineering"]),
+    ("We presented our research to Mechanical Engineering students last year.", []),
 ])
 def test_program_lists_exclude_separately_listed_skills(line, expected):
     assert list(education_programs(line)) == expected
@@ -230,6 +233,11 @@ def test_existing_rows_with_missing_fields_are_not_republished(workspace, role, 
 
 
 @pytest.mark.parametrize("title,lines,expected", [
+    ("Engineering Intern (Winter or Summer 2027)", [], "Winter/Summer 2027"),
+    ("Stagiaire en informatique (hiver ou été 2027)", [], "Winter/Summer 2027"),
+    ("Intern, Finance (2027)", ["We are seeking a dynamic and motivated Summer Student to join our Finance team."],
+     "Summer 2027"),
+    ("Intern, Finance (2027)", ["We sponsored an event for summer students in the community."], None),
     ("Data Science Intern", ["May 2027 start"], "Summer 2027"),
     ("Data Science Intern", ["The internship begins on May 3, 2027."], "Summer 2027"),
     ("Data Science Intern", ["Start date:", "2027-05-03"], "Summer 2027"),

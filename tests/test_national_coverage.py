@@ -1,10 +1,11 @@
 import json
+from pathlib import Path
 
 import pytest
 
-from internship_tracker.eligibility import canadian_location, compensation
+from internship_tracker.eligibility import PROVINCES, canadian_location, compensation
 from internship_tracker.http import Response
-from internship_tracker.refresh import refresh, setup
+from internship_tracker.refresh import refresh, setup, source_registry, summarize
 
 from test_internship_tracker import FIRST, SECOND, FixtureBoard, key, role, workspace
 
@@ -20,19 +21,41 @@ GLOBAL_SOURCE = {
 }
 
 
-@pytest.mark.parametrize("label,region", [
-    ("Vancouver, Colombie-Britannique", "BC"), ("Edmonton, AB", "AB"),
-    ("Saskatoon, Saskatchewan", "SK"), ("Winnipeg, MB", "MB"),
-    ("Toronto, CAN", "ON"), ("Montréal (Québec)", "QC"),
-    ("Moncton, Nouveau-Brunswick", "NB"), ("Halifax, Nova Scotia, CA, B3J 1A1", "NS"),
-    ("Charlottetown, Île-du-Prince-Édouard", "PE"), ("St. John's, Terre-Neuve-et-Labrador", "NL"),
-    ("Whitehorse, Yukon", "YT"), ("Yellowknife, Territoires du Nord-Ouest", "NT"),
-    ("Iqaluit, NU", "NU"),
+@pytest.mark.parametrize("region,city,english,french", [
+    ("AB", "Edmonton", "Alberta", "Alberta"),
+    ("BC", "Vancouver", "British Columbia", "Colombie-Britannique"),
+    ("MB", "Winnipeg", "Manitoba", "Manitoba"),
+    ("NB", "Moncton", "New Brunswick", "Nouveau-Brunswick"),
+    ("NL", "St. John's", "Newfoundland and Labrador", "Terre-Neuve-et-Labrador"),
+    ("NS", "Halifax", "Nova Scotia", "Nouvelle-Écosse"),
+    ("NT", "Yellowknife", "Northwest Territories", "Territoires du Nord-Ouest"),
+    ("NU", "Iqaluit", "Nunavut", "Nunavut"),
+    ("ON", "Toronto", "Ontario", "Ontario"),
+    ("PE", "Charlottetown", "Prince Edward Island", "Île-du-Prince-Édouard"),
+    ("QC", "Montréal", "Quebec", "Québec"),
+    ("SK", "Saskatoon", "Saskatchewan", "Saskatchewan"),
+    ("YT", "Whitehorse", "Yukon Territory", "Territoire du Yukon"),
 ])
-def test_canadian_provinces_and_territories(label, region):
-    geography = canadian_location([label], None, None, [])
-    assert geography.regions == (region,)
-    assert geography.locations and not geography.review_reason
+def test_canadian_provinces_and_territories(region, city, english, french):
+    for label in (f"{city}, {region}", f"{city}, {english}, Canada", f"{city} ({french}), Canada",
+                  f"{english}, Canada", f"Canada – {region}"):
+        geography = canadian_location([label], None, None, [])
+        assert geography.regions == (region,), label
+        assert geography.locations and not geography.review_reason
+    assert canadian_location([region], "CA", None, []).locations == (region,)
+
+
+@pytest.mark.parametrize("label,expected", [
+    ("Halifax, Nova Scotia, CA, B3J 1A1", "Halifax, Nova Scotia"),
+    ("Yellowknife, T. N.-O.", "Yellowknife, T. N.-O."),
+    ("Vancouver, C.-B.", "Vancouver, C.-B."),
+    ("St. John's NL", "St. John's, NL"),
+    ("Halifax, N.-É.", "Halifax, N.-É."),
+    ("Toronto, CAN", "Toronto, ON"),
+    ("Saskatoon – SK", "Saskatoon, SK"),
+])
+def test_location_punctuation_and_french_abbreviations(label, expected):
+    assert canadian_location([label], None, None, []).locations == (expected,)
 
 
 @pytest.mark.parametrize("label", [[], ["CA"], ["Long Beach, CA"], ["Los Angeles, California, United States"]])
@@ -51,6 +74,46 @@ def test_dual_country_multiple_regions_and_canadian_remote():
     assert canadian_location(["Remote"], None, None, ["Applicants must be based in Canada."]).locations == ("Remote – Canada",)
     assert canadian_location(["Remote"], None, None, ["We cannot support remote work from Canada."]).review_reason
     assert not canadian_location(["Remote – United States"], None, None, []).review_reason
+    assert canadian_location(["Remote – United States (Canada excluded)"], None, None, []).locations == ()
+    assert canadian_location(["Canada"], "CA", "remote", []).locations == ("Remote – Canada",)
+    assert canadian_location(["Remote – United States and Canada"], None, None, []).locations == ("Remote – Canada",)
+    assert canadian_location(["Remote (US or Canada)"], None, None, []).locations == ("Remote – Canada",)
+    assert canadian_location(["Télétravail (Québec)"], None, None, []).locations == ("Remote – QC",)
+    assert canadian_location(["Remote"], None, None, [
+        "The internship may be performed remotely from Canada, no relocation required.",
+    ]).locations == ("Remote – Canada",)
+    assert canadian_location(["Toronto, ON and Halifax, NS, Winnipeg, MB"], None, None, []).regions == ("ON", "NS", "MB")
+    assert canadian_location(["Omaha, NE"], "US", None, []).outside_canada
+
+
+def test_enabled_employer_registry_covers_provinces_and_records_northern_gaps():
+    data = Path(__file__).parents[1] / "internship_data"
+    sources = source_registry(data)
+    enabled_regions = {region for source in sources.values() if source["enabled"]
+                       for region in source.get("coverage_regions", [])}
+    documented_gaps = {region for source in sources.values() if not source["enabled"] and source.get("reason")
+                       for region in source.get("coverage_regions", [])}
+    assert PROVINCES.keys() - {"NU"} <= enabled_regions
+    assert PROVINCES.keys() <= enabled_regions | documented_gaps
+
+
+def test_summary_distinguishes_a_failed_source_from_an_unmonitored_region():
+    sources = {
+        "ok": {"enabled": True, "coverage_regions": ["MB"]},
+        "bad": {"enabled": True, "coverage_regions": ["MB", "NU"]},
+        "disabled": {"enabled": False, "coverage_regions": ["PE"]},
+    }
+    state = {"listings": {}, "sources": {
+        "ok": {"issues": [], "counts": {"verified_open": 0}},
+        "bad": {"issues": ["HTTP 503"], "counts": {}},
+    }}
+    report = summarize(state, sources, {})
+    assert report["source_coverage_by_region"]["MB"] == {
+        "enabled": ["bad", "ok"], "checked": ["ok"], "failed": ["bad"],
+    }
+    assert report["source_coverage_by_region"]["NU"] == {"enabled": ["bad"], "checked": [], "failed": ["bad"]}
+    assert report["source_coverage_by_region"]["PE"] == {"enabled": [], "checked": [], "failed": []}
+    assert report["employers_with_no_qualifying_openings"] == ["ok"]
 
 
 class GreenhouseFixture:
@@ -79,6 +142,36 @@ def greenhouse_post(identifier, location, content):
         "location": {"name": location}, "content": content,
         "absolute_url": f"{GREENHOUSE}/jobs/{identifier}",
     }
+
+
+def test_full_posting_can_confirm_canadian_remote_for_role_with_a_foreign_board_location(workspace):
+    (workspace / "internship_data/sources.json").write_text(json.dumps([GLOBAL_SOURCE]))
+    setup(workspace)
+    listing = greenhouse_post(8, "Long Beach, CA", "<p>Electrical Engineering internship.</p>")
+
+    class RemoteDetail(GreenhouseFixture):
+        def get(self, url, hosts):
+            response = super().get(url, hosts)
+            if url.startswith(f"{GREENHOUSE_API}/8"):
+                body = json.loads(response.body)
+                body["content"] = "<p>This internship may be performed remotely from Canada.</p>"
+                return Response(url, 200, json.dumps(body).encode())
+            return response
+
+    state = refresh(workspace, RemoteDetail([listing]), FIRST)
+    assert state["listings"]["global-aero:8"]["location"] == "Remote – Canada"
+    assert state["summary"]["published_by_region"] == {"Remote – Canada": 1}
+
+
+def test_multi_location_role_publishes_once_and_counts_each_canadian_region(workspace):
+    (workspace / "internship_data/sources.json").write_text(json.dumps([GLOBAL_SOURCE]))
+    setup(workspace)
+    locations = "Winnipeg, MB; Iqaluit, NU; Montréal, Québec; Long Beach, CA; Remote (US or Canada)"
+    role = greenhouse_post(9, locations, "<p>This is a paid internship.</p>")
+    state = refresh(workspace, GreenhouseFixture([role]), FIRST)
+    assert list(state["listings"]) == ["global-aero:9"]
+    assert state["listings"]["global-aero:9"]["location"] == "Winnipeg, MB; Iqaluit, NU; Montréal, Québec; Remote – Canada"
+    assert state["summary"]["published_by_region"] == {"MB": 1, "NU": 1, "QC": 1, "Remote – Canada": 1}
 
 
 def test_international_board_only_publishes_canadian_placements_and_revalidates(workspace):

@@ -82,6 +82,8 @@ EDUCATION_END = re.compile(
     r"et (?:avoir|etre|une experience|des connaissances)|avec (?:experience|au moins))\b"
 )
 DEGREE_SUFFIX = re.compile(r"^\s+(?:degree|diploma|program(?:me)?|major)\b")
+STUDENT_SUFFIX = re.compile(r"^\s+students?\b")
+RECRUITING_STUDENTS = re.compile(r"\b(?:seeking|hiring|recruiting|looking for)\b[^.;!?]{0,90}$")
 ACADEMIC_LIST_STOP = re.compile(
     r"\b(?:degree|diploma|program(?:me)?|enrolled|pursuing|students?|studying|"
     r"diplome|baccalaureat|maitrise|programme|formation|etudes|inscrit)\b"
@@ -156,7 +158,9 @@ def education_programs(text):
                        if not ACADEMIC_LIST_STOP.search(scope[:start]))
     mentions = program_mentions(normalized)
     for index, (start, end, label) in enumerate(mentions):
-        if not DEGREE_SUFFIX.match(normalized[end:]):
+        if not (DEGREE_SUFFIX.match(normalized[end:]) or (
+            STUDENT_SUFFIX.match(normalized[end:]) and RECRUITING_STUDENTS.search(normalized[:start])
+        )):
             continue
         matches.append((start, label))
         cursor = start

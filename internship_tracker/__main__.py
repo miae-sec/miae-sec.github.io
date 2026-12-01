@@ -27,6 +27,10 @@ def main():
             print("Checked employers with no qualifying openings — " +
                   (", ".join(summary["employers_with_no_qualifying_openings"]) or "none"))
             print("Disabled employers — " + (", ".join(summary["sources_not_checked"]) or "none"))
+            coverage = summary["source_coverage_by_region"]
+            print("Regional source checks (completed/enabled) — " + " · ".join(
+                f"{region} {len(record['checked'])}/{len(record['enabled'])}" for region, record in coverage.items()
+            ))
             print("Published openings by region — " +
                   (", ".join(f"{code} {count}" for code, count in summary["published_by_region"].items()) or "none"))
             print("Vacancy counts — " + ", ".join(f"{key} {count}" for key, count in summary["counts"].items()))
